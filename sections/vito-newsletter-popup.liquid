@@ -404,8 +404,9 @@
       flex-direction: column;
       align-items: stretch;
       transform: none;
-      top: auto;
-      bottom: 32%;
+      /* A la altura de las fotos (margen blanco), no sobre textos ni precios */
+      top: 22%;
+      bottom: auto;
       left: 0;
       border-radius: 0 4px 4px 0;
       box-shadow: 1px 1px 4px rgba(0, 0, 0, 0.18);
@@ -533,9 +534,16 @@
     } catch (e) { return Infinity; }
   }
 
-  function shouldShow() {
+  // Pestaña 10 %: visible en todas las páginas (menos carrito/cuenta) hasta que
+  // la persona la quite con su × o se suscriba.
+  function tabAllowed() {
     if (BLOCKED_PATH) return false;
-    return daysSince(STORAGE_KEY) > RESHOW_DAYS && daysSince(CLOSED_KEY) > CLOSED_DAYS;
+    return daysSince(STORAGE_KEY) > RESHOW_DAYS;
+  }
+
+  // Ventana: además, no se abre sola si la cerraron en los últimos 7 días.
+  function shouldShow() {
+    return tabAllowed() && daysSince(CLOSED_KEY) > CLOSED_DAYS;
   }
 
   // Cerrar con la × = cerrar de verdad (antes solo minimizaba y volvía a abrirse en cada página)
@@ -545,7 +553,7 @@
     var tab = document.getElementById('vp-popup-tab');
     if (overlay) overlay.classList.remove('is-active');
     // Queda la pestaña del 10 % para volver a abrir la oferta (en móvil, vertical en el borde)
-    if (tab) tab.style.display = 'flex';
+    if (tab && tabAllowed()) tab.style.display = 'flex';
   }
 
   function reopen() {
@@ -568,8 +576,9 @@
     var tab = document.getElementById('vp-popup-tab');
     if (!overlay) return;
 
+    if (tab && tabAllowed()) tab.style.display = 'flex';
+
     if (shouldShow()) {
-      if (tab) tab.style.display = 'flex';
       // Se abre cuando la persona ya recorrió la página (50 % de scroll)
       // o, como respaldo, tras DELAY_MS + 20 s sin interacción. Lo que ocurra primero.
       var shown = false;
