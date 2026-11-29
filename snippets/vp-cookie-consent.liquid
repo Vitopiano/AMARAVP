@@ -114,13 +114,26 @@
       font-size: 0.9rem;
     }
   }
-  /* Móvil: aviso compacto para que el producto siga visible (nov 2026) */
+  .vp-cookie__btn--reject {
+    background: transparent;
+    color: #FCF9F5;
+    border: 1px solid rgba(252, 249, 245, 0.6);
+  }
+
+  .vp-cookie__body--short { display: none; }
+
+  /* Móvil: barra de 2 líneas + botones en fila, ~15 % de la pantalla (antes ~25 %, tapaba nombre y precio) */
   @media screen and (max-width: 749px) {
-    #vp-cookie-banner { padding: 1.4rem 1.6rem calc(1.4rem + env(safe-area-inset-bottom)); }
-    .vp-cookie__inner { gap: 1.2rem; }
+    #vp-cookie-banner {
+      padding: 1rem 1.6rem calc(1rem + env(safe-area-inset-bottom));
+      background-color: rgba(67, 20, 36, 0.96);
+    }
+    .vp-cookie__inner { gap: 0.8rem; }
     .vp-cookie__header { display: none; }
-    .vp-cookie__body { font-size: 1.15rem; line-height: 1.45; }
-    .vp-cookie__btn { padding: 1rem; }
+    .vp-cookie__body--long { display: none; }
+    .vp-cookie__body--short { display: block; font-size: 1.2rem; line-height: 1.4; }
+    .vp-cookie__actions { flex-direction: row; gap: 0.8rem; }
+    .vp-cookie__btn { flex: 1; padding: 1.1rem 0.6rem; min-height: 4.4rem; }
   }
 </style>
 
@@ -130,16 +143,23 @@
       <div class="vp-cookie__header">
         <p class="vp-cookie__title">Cookies · Vito Piano</p>
       </div>
-      <p class="vp-cookie__body">
+      <p class="vp-cookie__body vp-cookie__body--long">
         Usamos cookies propias y de terceros para que la tienda funcione, analizar el tráfico y medir nuestra publicidad.
-        Al hacer clic en "Aceptar y continuar" autorizas este uso según nuestra
+        Al hacer clic en "Aceptar" autorizas este uso según nuestra
         <a href="/policies/privacy-policy">política de privacidad</a>.
-        Si no quieres que se usen, puedes bloquearlas o borrarlas desde tu navegador.
+        Si eliges "Rechazar", solo usaremos las cookies necesarias para que la tienda funcione.
+      </p>
+      <p class="vp-cookie__body vp-cookie__body--short">
+        Usamos cookies para que la tienda funcione y para medir nuestra publicidad.
+        <a href="/policies/privacy-policy">Más info</a>
       </p>
     </div>
     <div class="vp-cookie__actions">
       <button type="button" class="vp-cookie__btn vp-cookie__btn--accept" id="vp-cookie-accept">
-        Aceptar y continuar
+        Aceptar
+      </button>
+      <button type="button" class="vp-cookie__btn vp-cookie__btn--reject" id="vp-cookie-reject">
+        Rechazar
       </button>
     </div>
   </div>
@@ -152,38 +172,42 @@
     var banner = document.getElementById('vp-cookie-banner');
     if (!banner) return;
 
-    function hasConsent() {
-      try { return localStorage.getItem(STORAGE_KEY) === 'accepted'; } catch (e) { return false; }
+    function hasDecided() {
+      try {
+        var v = localStorage.getItem(STORAGE_KEY);
+        return v === 'accepted' || v === 'rejected';
+      } catch (e) { return false; }
     }
 
-    // Registra el consentimiento en Shopify para que quede constancia.
-    function registerShopifyConsent() {
+    // Registra la decisión en Shopify (Customer Privacy API) para que quede constancia.
+    function registerShopifyConsent(granted) {
       if (!window.Shopify || typeof window.Shopify.loadFeatures !== 'function') return;
       window.Shopify.loadFeatures(
         [{ name: 'consent-tracking-api', version: '0.1' }],
         function (error) {
           if (error || !window.Shopify.customerPrivacy) return;
           window.Shopify.customerPrivacy.setTrackingConsent(
-            { analytics: true, marketing: true, preferences: true, sale_of_data: false },
+            { analytics: granted, marketing: granted, preferences: granted, sale_of_data: false },
             function () {}
           );
         }
       );
     }
 
-    function accept() {
+    function decide(value) {
       try {
-        localStorage.setItem(STORAGE_KEY, 'accepted');
+        localStorage.setItem(STORAGE_KEY, value);
         localStorage.setItem(STORAGE_KEY + '_date', new Date().toISOString());
       } catch (e) {}
       banner.classList.remove('is-visible');
-      registerShopifyConsent();
+      registerShopifyConsent(value === 'accepted');
     }
 
-    if (!hasConsent()) {
+    if (!hasDecided()) {
       banner.classList.add('is-visible');
     }
 
-    document.getElementById('vp-cookie-accept').addEventListener('click', accept);
+    document.getElementById('vp-cookie-accept').addEventListener('click', function () { decide('accepted'); });
+    document.getElementById('vp-cookie-reject').addEventListener('click', function () { decide('rejected'); });
   })();
 </script>

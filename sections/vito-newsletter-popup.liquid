@@ -503,22 +503,32 @@
   var STORAGE_KEY = 'vp_popup_v1';
   var DELAY_MS = {{ section.settings.delay_seconds | times: 1000 }};
   var RESHOW_DAYS = 30;
+  var CLOSED_KEY = 'vp_popup_closed_v1'; // cerrado con la ×: no volver a abrir en 7 días
+  var CLOSED_DAYS = 7;
+  var IS_MOBILE = window.matchMedia('(max-width: 749px)').matches;
+  // Nunca interrumpir en el carrito ni en páginas de cuenta
+  var BLOCKED_PATH = /^\/(cart|account|checkouts?)/.test(window.location.pathname);
 
-  function shouldShow() {
+  function daysSince(key) {
     try {
-      var ts = localStorage.getItem(STORAGE_KEY);
-      if (!ts) return true;
-      return (Date.now() - parseInt(ts, 10)) / 86400000 > RESHOW_DAYS;
-    } catch (e) {
-      return true;
-    }
+      var ts = localStorage.getItem(key);
+      return ts ? (Date.now() - parseInt(ts, 10)) / 86400000 : Infinity;
+    } catch (e) { return Infinity; }
   }
 
+  function shouldShow() {
+    if (BLOCKED_PATH) return false;
+    return daysSince(STORAGE_KEY) > RESHOW_DAYS && daysSince(CLOSED_KEY) > CLOSED_DAYS;
+  }
+
+  // Cerrar con la × = cerrar de verdad (antes solo minimizaba y volvía a abrirse en cada página)
   function minimize() {
+    try { localStorage.setItem(CLOSED_KEY, String(Date.now())); } catch (e) {}
     var overlay = document.getElementById('vp-popup-overlay');
     var tab = document.getElementById('vp-popup-tab');
     if (overlay) overlay.classList.remove('is-active');
-    if (tab) tab.style.display = 'flex';
+    // En móvil no dejamos la pestaña del 10 %: una sola burbuja flotante (WhatsApp)
+    if (tab) tab.style.display = IS_MOBILE ? 'none' : 'flex';
   }
 
   function reopen() {
@@ -542,11 +552,25 @@
     if (!overlay) return;
 
     if (shouldShow()) {
-      if (tab) tab.style.display = 'flex';
-      setTimeout(function () {
+      // En móvil no mostramos la pestaña mientras esperamos: evita capas sobre el producto
+      if (tab && !IS_MOBILE) tab.style.display = 'flex';
+      // Se abre cuando la persona ya recorrió la página (50 % de scroll)
+      // o, como respaldo, tras DELAY_MS + 20 s sin interacción. Lo que ocurra primero.
+      var shown = false;
+      function show() {
+        if (shown) return;
+        shown = true;
+        window.removeEventListener('scroll', onScroll);
         overlay.classList.add('is-active');
         if (tab) tab.style.display = 'none';
-      }, DELAY_MS);
+      }
+      function onScroll() {
+        var doc = document.documentElement;
+        var scrolled = (window.scrollY + window.innerHeight) / doc.scrollHeight;
+        if (scrolled >= 0.5) show();
+      }
+      window.addEventListener('scroll', onScroll, { passive: true });
+      setTimeout(show, DELAY_MS + 20000);
     }
 
     var closeBtn = document.getElementById('vp-popup-close');
