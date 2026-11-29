@@ -122,18 +122,45 @@
   }
 
   @media screen and (max-width: 749px) {
+    /* Móvil: título y botón dentro de la primera pantalla (≈ 390×844) */
     .vhp {
-      padding: 4.8rem 1.6rem;
+      padding: 1.6rem 1.6rem 4rem;
     }
 
     .vhp__inner {
       grid-template-columns: 1fr;
-      gap: 3.2rem;
+      gap: 1.6rem;
+    }
+
+    .vhp__image {
+      aspect-ratio: 4 / 3;
+    }
+
+    .vhp__label {
+      margin-bottom: 0.6rem;
+    }
+
+    .vhp__title {
+      font-size: 3rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .vhp__desc {
+      font-size: 1.4rem;
+      line-height: 1.55;
+      margin-bottom: 1.6rem;
     }
 
     .vhp__attrs {
       grid-template-columns: repeat(3, 1fr);
       gap: 1.2rem;
+      padding: 1.2rem 0;
+      margin-bottom: 1.6rem;
+    }
+
+    .vhp__cta {
+      display: block;
+      text-align: center;
     }
   }
 </style>
@@ -142,7 +169,7 @@
   <div class="vhp__inner">
     <div class="vhp__image">
       {%- if section.settings.image != blank -%}
-        {{ section.settings.image | image_url: width: 1600 | image_tag: loading: 'lazy', widths: '480, 750, 1000, 1200, 1600', sizes: '(min-width: 750px) 50vw, 100vw', alt: section.settings.image.alt }}
+        {{ section.settings.image | image_url: width: 1600 | image_tag: loading: 'eager', fetchpriority: 'high', widths: '480, 750, 1000, 1200, 1600', sizes: '(min-width: 750px) 50vw, 100vw', alt: section.settings.image.alt }}
       {%- else -%}
         <div class="vhp__image-label">{{ section.settings.image_label }}</div>
       {%- endif -%}

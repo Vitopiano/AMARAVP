@@ -155,8 +155,9 @@
                 assign link_url = block.settings.link_4_url
             endcase
           -%}
-          {%- if link_text != blank -%}
-            <a href="{{ link_url | default: '#' }}">{{ link_text }}</a>
+          {%- comment -%} Sin URL no se muestra: evita enlaces muertos a "#" {%- endcomment -%}
+          {%- if link_text != blank and link_url != blank -%}
+            <a href="{{ link_url }}">{{ link_text }}</a>
           {%- endif -%}
         {%- endfor -%}
       </div>

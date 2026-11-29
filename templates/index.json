@@ -34,21 +34,21 @@
           "type": "attribute",
           "settings": {
             "label": "Material",
-            "value": "drill"
+            "value": "Dril"
           }
         },
         "attr_2": {
           "type": "attribute",
           "settings": {
-            "label": "Confección",
-            "value": "Artesanal"
+            "label": "Cuello",
+            "value": "Pana"
           }
         },
         "attr_3": {
           "type": "attribute",
           "settings": {
-            "label": "Garantía",
-            "value": "6 meses"
+            "label": "Colores",
+            "value": "Azul y café"
           }
         }
       },
@@ -58,14 +58,14 @@
         "attr_3"
       ],
       "settings": {
-        "label": "_Nuestra pieza icónica",
-        "title": "Chaqueta Cocora",
+        "label": "_La chaqueta de la temporada",
+        "title": "Chaqueta Vivaldi",
         "aforismo": "",
-        "description": "Nuestra prenda hero. Tejida en drill 100% algodón  de 363g/m². Con seis variantes. Hecha en Bogotá. Una chaqueta que dura una década, no una temporada.",
-        "cta_text": "Descubre la Cocora",
-        "cta_link": "shopify://collections/familia-cocora",
-        "image": "shopify://shop_images/Amara-51-Cocora.jpg",
-        "image_label": "[ Foto producto ] · Cocora · contexto editorial",
+        "description": "Dril de algodón, cuello en pana y forro en contraste. Hecha a mano en Colombia, en azul y café.",
+        "cta_text": "Ver la Vivaldi",
+        "cta_link": "shopify://collections/familia-vivaldi",
+        "image": "shopify://shop_images/Vivaldi_autunno_frente_5c43f077-6f32-4b11-977c-f100797c6d16.png",
+        "image_label": "Chaqueta Vivaldi azul",
         "color_scheme": ""
       }
     },
