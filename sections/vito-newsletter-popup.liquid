@@ -48,20 +48,20 @@
     top: 1rem;
     right: 1rem;
     background: #E25027; /* --vp-terracota: visible sobre el verde y el crema */
-    border: 2px solid #FCF9F5;
+    border: 1.5px solid #FCF9F5;
     border-radius: 50%;
     cursor: pointer;
-    font-size: 2.4rem;
-    font-weight: 600;
+    font-size: 1.9rem;
+    font-weight: 500;
     color: #FFFFFF;
     line-height: 1;
     z-index: 2;
-    width: 4.05rem;  /* 44px − 8 % ≈ 40px */
-    height: 4.05rem;
+    width: 3.6rem;  /* móvil: 36px */
+    height: 3.6rem;
     display: flex;
     align-items: center;
     justify-content: center;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18);
     transition: background-color 0.2s, transform 0.2s;
     padding: 0;
   }
@@ -81,8 +81,11 @@
      para que no choque con el campo "Tu nombre" */
   @media screen and (min-width: 750px) {
     .vp-popup__close {
-      top: -1.6rem;
-      right: -1.6rem;
+      top: -1.2rem;
+      right: -1.2rem;
+      width: 3.2rem;  /* computador: 32px */
+      height: 3.2rem;
+      font-size: 1.7rem;
     }
   }
 
