@@ -77,6 +77,15 @@
     outline-offset: 2px;
   }
 
+  /* Computador: la × va sobre la esquina del recuadro, medio afuera,
+     para que no choque con el campo "Tu nombre" */
+  @media screen and (min-width: 750px) {
+    .vp-popup__close {
+      top: -1.6rem;
+      right: -1.6rem;
+    }
+  }
+
   /* --- Panel izquierdo: verde botella --- */
   .vp-popup__left {
     background: #0C4433;
