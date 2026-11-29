@@ -1,3 +1,4 @@
+{%- capture vp_umbral -%}{%- render 'vp-umbral-envio' -%}{%- endcapture -%}
 {%- liquid
   assign social_icons = true
   if settings.social_facebook_link == blank and settings.social_instagram_link == blank and settings.social_youtube_link == blank and settings.social_tiktok_link == blank and settings.social_twitter_link == blank and settings.social_pinterest_link == blank and settings.social_snapchat_link == blank and settings.social_tumblr_link == blank and settings.social_vimeo_link == blank
@@ -84,7 +85,7 @@
     <div class="vito-ticker__track">
       {%- for i in (1..2) -%}
         {%- for ticker_block in section.blocks -%}
-          <span class="vito-ticker__item{% if ticker_block.settings.highlight %} vito-ticker__item--accent{% endif %}"{% if i == 2 %} aria-hidden="true"{% endif %} {{ ticker_block.shopify_attributes }}>{{ ticker_block.settings.text | escape }}</span>
+          <span class="vito-ticker__item{% if ticker_block.settings.highlight %} vito-ticker__item--accent{% endif %}"{% if i == 2 %} aria-hidden="true"{% endif %} {{ ticker_block.shopify_attributes }}>{{ ticker_block.settings.text | replace: '$600.000', vp_umbral | escape }}</span>
           <span class="vito-ticker__dot" aria-hidden="true">&middot;</span>
         {%- endfor -%}
       {%- endfor -%}
@@ -109,7 +110,7 @@
           <a href="{{ section.settings.product_page_link }}" class="announcement-bar__link link link--text focus-inset animate-arrow">
         {%- endif -%}
         <p class="announcement-bar__message h5">
-          <span>{{ section.settings.product_page_text | escape }}</span>
+          <span>{{ section.settings.product_page_text | replace: '$600.000', vp_umbral | escape }}</span>
           {%- if section.settings.product_page_link != blank -%}
             {{- 'icon-arrow.svg' | inline_asset_content -}}
           {%- endif -%}
@@ -133,7 +134,7 @@
             >
           {%- endif -%}
           <p class="announcement-bar__message h5">
-            <span>{{ section.blocks.first.settings.text | escape }}</span>
+            <span>{{ section.blocks.first.settings.text | replace: '$600.000', vp_umbral | escape }}</span>
             {%- if section.blocks.first.settings.link != blank -%}
               {{- 'icon-arrow.svg' | inline_asset_content -}}
             {%- endif -%}

@@ -1,0 +1,11 @@
+{%- comment -%}
+  Umbral de envío gratis vigente, como texto ("$500.000" o "$600.000").
+  Único lugar donde se define el umbral que se muestra en la tienda.
+  - 1 dic 2026 a 28 feb 2027: $500.000 (descuento automático "Envío gratis desde $500.000 (dic–feb)").
+  - Resto del tiempo: $600.000.
+  Uso: {%- capture vp_umbral -%}{%- render 'vp-umbral-envio' -%}{%- endcapture -%}
+  Los textos del editor siguen escritos con "$600.000"; al mostrarse se reemplaza por el umbral vigente.
+  Si cambia el umbral o las fechas, actualizar también el descuento en Shopify y snippets/cart-drawer.liquid.
+{%- endcomment -%}
+{%- assign vp_mes = 'now' | date: '%Y%m' | plus: 0 -%}
+{%- if vp_mes >= 202612 and vp_mes <= 202702 -%}$500.000{%- else -%}$600.000{%- endif -%}

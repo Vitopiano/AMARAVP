@@ -18,7 +18,8 @@
       {%- if bb.settings.shipping_text != blank -%}
         <li class="vp-trust__item">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h11v10H2zM13 9h4.5L21 12.5V16h-8z"/><circle cx="6" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg>
-          <span>{{ bb.settings.shipping_text }}</span>
+          {%- capture vp_umbral -%}{%- render 'vp-umbral-envio' -%}{%- endcapture -%}
+          <span>{{ bb.settings.shipping_text | replace: '$600.000', vp_umbral }}</span>
         </li>
       {%- endif -%}
       {%- if bb.settings.returns_text != blank -%}
