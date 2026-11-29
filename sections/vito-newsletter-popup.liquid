@@ -384,31 +384,37 @@
     color: #FCF9F5;
   }
 
-  /* --- Pestaña en mobile: horizontal, esquina inferior izquierda --- */
+  /* --- Pestaña en mobile: vertical y delgada, pegada al borde izquierdo ---
+     Ocupa ~3 rem de ancho en el borde: no tapa nombre, precio ni botones,
+     y queda lejos de la barra de compra fija, las cookies y WhatsApp (abajo). */
   @media screen and (max-width: 749px) {
     .vp-popup-tab {
-      flex-direction: row;
+      flex-direction: column;
       align-items: stretch;
       transform: none;
       top: auto;
-      bottom: 7.6rem;
+      bottom: 32%;
       left: 0;
       border-radius: 0 4px 4px 0;
+      box-shadow: 1px 1px 4px rgba(0, 0, 0, 0.18);
     }
 
     .vp-popup-tab__label {
-      writing-mode: horizontal-tb;
-      font-size: 1.1rem;
-      padding: 1.0rem 1.3rem;
+      writing-mode: vertical-lr;
+      transform: rotate(180deg); /* se lee de abajo hacia arriba */
+      font-size: 1rem;
       letter-spacing: 0.14em;
+      padding: 1.2rem 0.7rem;
     }
 
     .vp-popup-tab__close {
       writing-mode: horizontal-tb;
-      width: auto;
-      border-top: none;
-      border-left: 1px solid rgba(252, 249, 245, 0.18);
-      padding: 0 1.2rem;
+      width: 100%;
+      border-top: 1px solid rgba(252, 249, 245, 0.18);
+      border-left: none;
+      font-size: 1.6rem;
+      padding: 0.6rem 0;
+      min-height: 3.2rem;
     }
   }
 </style>
@@ -505,7 +511,6 @@
   var RESHOW_DAYS = 30;
   var CLOSED_KEY = 'vp_popup_closed_v1'; // cerrado con la ×: no volver a abrir en 7 días
   var CLOSED_DAYS = 7;
-  var IS_MOBILE = window.matchMedia('(max-width: 749px)').matches;
   // Nunca interrumpir en el carrito ni en páginas de cuenta
   var BLOCKED_PATH = /^\/(cart|account|checkouts?)/.test(window.location.pathname);
 
@@ -527,8 +532,8 @@
     var overlay = document.getElementById('vp-popup-overlay');
     var tab = document.getElementById('vp-popup-tab');
     if (overlay) overlay.classList.remove('is-active');
-    // En móvil no dejamos la pestaña del 10 %: una sola burbuja flotante (WhatsApp)
-    if (tab) tab.style.display = IS_MOBILE ? 'none' : 'flex';
+    // Queda la pestaña del 10 % para volver a abrir la oferta (en móvil, vertical en el borde)
+    if (tab) tab.style.display = 'flex';
   }
 
   function reopen() {
@@ -552,8 +557,7 @@
     if (!overlay) return;
 
     if (shouldShow()) {
-      // En móvil no mostramos la pestaña mientras esperamos: evita capas sobre el producto
-      if (tab && !IS_MOBILE) tab.style.display = 'flex';
+      if (tab) tab.style.display = 'flex';
       // Se abre cuando la persona ya recorrió la página (50 % de scroll)
       // o, como respaldo, tras DELAY_MS + 20 s sin interacción. Lo que ocurra primero.
       var shown = false;
