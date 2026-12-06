@@ -1,9 +1,10 @@
+{%- capture vp_umbral -%}{%- render 'vp-umbral-envio' -%}{%- endcapture -%}
 {%- comment -%}
   Vito Piano — Franja de beneficios (iconos de línea, 4 columnas).
   Cada columna es un bloque editable: icono, título, texto y enlace opcional.
 {%- endcomment -%}
 <style>
-  #vp-benefits-{{ section.id }} { background: {{ section.settings.bg_color }}; color: {{ section.settings.text_color }}; padding: {{ section.settings.padding_top }}px 0 {{ section.settings.padding_bottom }}px; border-top: 1px solid rgba(12,68,51,0.10); }
+  #vp-benefits-{{ section.id }} { {% if section.settings.bg_color != blank %}background: {{ section.settings.bg_color }}; {% endif %}color: {{ section.settings.text_color }}; padding: {{ section.settings.padding_top }}px 0 {{ section.settings.padding_bottom }}px; border-top: 1px solid rgba(12,68,51,0.10); }
   #vp-benefits-{{ section.id }} .vp-ben__grid { list-style: none; margin: 0 auto; padding: 0 2rem; max-width: 120rem; display: grid; grid-template-columns: repeat(2, 1fr); gap: 3.2rem 1.6rem; }
   #vp-benefits-{{ section.id }} .vp-ben__item { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 0.9rem; }
   #vp-benefits-{{ section.id }} .vp-ben__icon { width: 3.6rem; height: 3.6rem; stroke: {{ section.settings.icon_color }}; fill: none; stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
@@ -39,7 +40,7 @@
           {%- endcase -%}
         </svg>
         {%- if block.settings.title != blank -%}<h3 class="vp-ben__title">{{ block.settings.title }}</h3>{%- endif -%}
-        {%- if block.settings.text != blank -%}<p class="vp-ben__text">{{ block.settings.text }}</p>{%- endif -%}
+        {%- if block.settings.text != blank -%}<p class="vp-ben__text">{{ block.settings.text | replace: '$600.000', vp_umbral }}</p>{%- endif -%}
       {%- endcapture -%}
       <li {{ block.shopify_attributes }}>
         {%- if block.settings.link != blank -%}
@@ -59,7 +60,7 @@
   "class": "section",
   "max_blocks": 6,
   "settings": [
-    { "type": "color", "id": "bg_color", "label": "Color de fondo", "default": "#F7F2EB" },
+    { "type": "color", "id": "bg_color", "label": "Color de fondo (vacío = el mismo de la página)" },
     { "type": "color", "id": "text_color", "label": "Color del texto", "default": "#0C4433" },
     { "type": "color", "id": "icon_color", "label": "Color de los iconos", "default": "#0C4433" },
     { "type": "range", "id": "padding_top", "label": "Espacio superior", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 48 },

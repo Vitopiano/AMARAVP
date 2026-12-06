@@ -89,12 +89,12 @@
             {%- if cart != empty -%}
               {%- comment -%}
                 Barra envío gratis — umbral $600.000 COP = 60000000 centavos.
-                1 dic 2026 – 28 feb 2027: $500.000 (descuento automático "Envío gratis desde $500.000 (dic–feb)").
-                Desde el 1 de marzo de 2027 vuelve solo a $600.000.
+                1 dic 2026 – 31 ene 2027: $500.000 (el descuento automático de Shopify debe terminar también el 31 ene 2027).
+                Desde el 1 de febrero de 2027 vuelve solo a $600.000.
               {%- endcomment -%}
               {%- assign vp_threshold = 60000000 -%}
               {%- assign vp_month = 'now' | date: '%Y%m' | plus: 0 -%}
-              {%- if vp_month >= 202612 and vp_month <= 202702 -%}{%- assign vp_threshold = 50000000 -%}{%- endif -%}
+              {%- if vp_month >= 202612 and vp_month <= 202701 -%}{%- assign vp_threshold = 50000000 -%}{%- endif -%}
               {%- if cart.total_price < vp_threshold -%}
                 {%- assign vp_remaining = vp_threshold | minus: cart.total_price -%}
                 {%- assign vp_pct = cart.total_price | times: 100.0 | divided_by: vp_threshold | round -%}
