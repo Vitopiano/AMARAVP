@@ -282,7 +282,7 @@
               {%- when 'description' -%}
                 {%- if product.description != blank -%}
                   <div class="product__accordion accordion quick-add-hidden" {{ block.shopify_attributes }}>
-                    <details id="Details-desc-{{ section.id }}">
+                    <details id="Details-desc-{{ section.id }}"{% if block.settings.open_by_default %} open{% endif %}>
                       <summary>
                         <div class="summary__title">
                           <h2 class="h4 accordion__title">
@@ -557,6 +557,8 @@
                     {{ block.settings.text | default: block.settings.page.title | escape }}
                   </button>
                 </modal-opener>
+              {%- when 'trust_help' -%}
+                {%- render 'vp-trust-block', bb: block, product: product -%}
               {%- when 'share' -%}
                 {% liquid
                   assign share_url = product.selected_variant.url | default: product.url | prepend: request.origin
@@ -1410,7 +1412,24 @@
           "id": "heading",
           "label": "Título del acordeón",
           "default": "Descripción"
+        },
+        {
+          "type": "checkbox",
+          "id": "open_by_default",
+          "label": "Abierto al entrar a la página",
+          "default": true
         }
+      ]
+    },
+    {
+      "type": "trust_help",
+      "name": "Ayuda por WhatsApp",
+      "limit": 1,
+      "settings": [
+        { "type": "checkbox", "id": "show_trust_bar", "label": "Mostrar", "default": true },
+        { "type": "checkbox", "id": "show_whatsapp", "label": "Mostrar botón de WhatsApp", "default": true },
+        { "type": "text", "id": "whatsapp_number", "label": "Número de WhatsApp (con código de país)", "default": "573189151143" },
+        { "type": "text", "id": "whatsapp_label", "label": "Texto del botón", "default": "¿Tu talla ideal? Te asesoramos por WhatsApp" }
       ]
     },
     {
