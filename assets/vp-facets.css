@@ -1,6 +1,6 @@
 /* ═══════════════════════════════════════════════════
    VP FACETS — Editorial Brand Styling
-   Verde #0C4433 · Crema #F5F0E8
+   Verde #0C4433 · Crema #FCF9F6
    ═══════════════════════════════════════════════════ */
 
 /* ── Reducir gap entre título de colección y filtros ── */
@@ -38,7 +38,7 @@
 
 /* ── Panel desplegable (shared: talla, disponibilidad, precio) ── */
 .facets__display {
-  background-color: #F5F0E8;
+  background-color: #FCF9F6;
   border: none;
   border-radius: 0;
   box-shadow: 0 16px 48px rgba(12, 68, 51, 0.14);
@@ -47,7 +47,7 @@
 
 /* ── Encabezado del panel ── */
 .facets__display .facets__header {
-  background-color: #F5F0E8;
+  background-color: #FCF9F6;
   border-bottom: 1px solid rgba(12, 68, 51, 0.1);
   padding: 1.4rem 2rem;
 }
@@ -109,7 +109,7 @@
 }
 
 .facets__display .facet-checkbox > input[type='checkbox']:checked ~ .svg-wrapper .icon-checkmark {
-  color: #F5F0E8;
+  color: #FCF9F6;
 }
 
 /* Opciones agotadas (disabled) */
@@ -205,7 +205,7 @@
 
 /* ── Pills de filtro activo ── */
 span.active-facets__button-inner {
-  background-color: #F5F0E8;
+  background-color: #FCF9F6;
   border: 1px solid rgba(12, 68, 51, 0.2);
   border-radius: 0;
   box-shadow: none;

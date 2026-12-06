@@ -13,8 +13,8 @@
   --vp-burdeos: #431424;
   --vp-terracota: #E25027;
   --vp-azul-hielo: #C5EAFF;
-  --vp-crema: #FCF9F5;
-  --vp-gris-calido: #F0EDE8;
+  --vp-crema: #FCF9F6;
+  --vp-gris-calido: #FCF9F6;
   --vp-negro-suave: #1C1C1A;
 
   --vp-font-headline: 'Decofast', 'Bricolage Grotesque', 'Georgia', serif;
@@ -355,7 +355,7 @@ a.skip-to-content-link:focus-visible {
   font-family: 'Georgia', serif;
   font-size: 8rem;
   line-height: 1;
-  color: rgba(252, 249, 245, 0.15);
+  color: rgba(252, 249, 246, 0.15);
   position: absolute;
   top: 1.6rem;
   left: 2.4rem;
@@ -376,7 +376,7 @@ a.skip-to-content-link:focus-visible {
   font-size: 1.0rem;
   letter-spacing: var(--vp-letter-spacing-wide);
   text-transform: uppercase;
-  color: rgba(252, 249, 245, 0.65);
+  color: rgba(252, 249, 246, 0.65);
 }
 
 .nota-del-sastre__content {
@@ -401,7 +401,7 @@ a.skip-to-content-link:focus-visible {
   font-size: 1.1rem;
   letter-spacing: var(--vp-letter-spacing-wide);
   text-transform: uppercase;
-  color: rgba(252, 249, 245, 0.65);
+  color: rgba(252, 249, 246, 0.65);
   font-style: normal;
 }
 
@@ -479,7 +479,7 @@ a.skip-to-content-link:focus-visible {
 /* Contador del carrito — naranja sobre fondo verde */
 .cart-count-bubble {
   background-color: var(--vp-terracota) !important;
-  color: #FCF9F5 !important;
+  color: #FCF9F6 !important;
   font-family: var(--vp-font-mono);
   font-size: 0.85rem;
   font-weight: 700;
@@ -525,7 +525,7 @@ a.skip-to-content-link:focus-visible {
 .footer.color-inverse a,
 .footer.color-inverse .footer__list-social-link,
 .footer.color-inverse .footer__list a {
-  color: rgba(252, 249, 245, 0.80) !important;
+  color: rgba(252, 249, 246, 0.80) !important;
   text-decoration: none;
 }
 
@@ -593,7 +593,7 @@ a.skip-to-content-link:focus-visible {
 }
 
 .banner__content .banner__text {
-  color: rgba(252, 249, 245, 0.7);
+  color: rgba(252, 249, 246, 0.7);
   font-family: var(--vp-font-mono);
   font-size: 1.2rem;
   letter-spacing: var(--vp-letter-spacing-wide);
@@ -608,7 +608,7 @@ a.skip-to-content-link:focus-visible {
 }
 
 .banner__content .button--secondary {
-  border-color: rgba(252, 249, 245, 0.5);
+  border-color: rgba(252, 249, 246, 0.5);
   color: var(--vp-crema);
   background: transparent;
 }
@@ -986,19 +986,19 @@ h1, h2, .h0, .h1, .h2 {
 /* Cuerpo (párrafos, texto plano): crema */
 .footer__content-top p,
 .footer__content-top .footer__subtext {
-  color: rgba(252, 249, 245, 0.85) !important;
+  color: rgba(252, 249, 246, 0.85) !important;
   line-height: 1.5;
 }
 
 /* Items de lista: crema */
 .footer__content-top li {
-  color: rgba(252, 249, 245, 0.85) !important;
+  color: rgba(252, 249, 246, 0.85) !important;
 }
 
 /* Links de navegación (políticas): crema */
 .footer.color-inverse a,
 .footer.color-inverse .footer__list a {
-  color: rgba(252, 249, 245, 0.80) !important;
+  color: rgba(252, 249, 246, 0.80) !important;
   text-decoration: none;
 }
 
@@ -1130,10 +1130,10 @@ h1, h2, .h0, .h1, .h2 {
 }
 .footer input[type="email"]::placeholder,
 .footer .field__input::placeholder {
-  color: rgba(252, 249, 245, 0.45) !important;
+  color: rgba(252, 249, 246, 0.45) !important;
 }
 .footer .field__label {
-  color: rgba(252, 249, 245, 0.55) !important;
+  color: rgba(252, 249, 246, 0.55) !important;
 }
 
 /* ============================================
@@ -2087,7 +2087,7 @@ addi-widget,
   max-width: min(90vw, 720px);
   max-height: 90dvh;
   overflow: auto;
-  background: #F5F0E8;
+  background: #FCF9F6;
 }
 
 .vp-size-guide-modal::backdrop {
@@ -2103,7 +2103,7 @@ addi-widget,
   position: absolute;
   top: 0.8rem;
   right: 0.8rem;
-  background: rgba(245, 240, 232, 0.92);
+  background: rgba(252, 249, 246, 0.92);
   border: 1px solid rgba(12, 68, 51, 0.2);
   width: 3rem;
   height: 3rem;
@@ -2120,7 +2120,7 @@ addi-widget,
 
 .vp-size-guide-modal__close:hover {
   background: #0C4433;
-  color: #F5F0E8;
+  color: #FCF9F6;
 }
 
 .vp-size-guide-modal__img {
@@ -2178,7 +2178,7 @@ addi-widget,
   margin-top: 1.2rem;
   padding: 1.2rem 1.4rem;
   border: 1px solid rgba(12, 68, 51, 0.2);
-  background: rgba(245, 240, 232, 0.55);
+  background: rgba(252, 249, 246, 0.55);
 }
 
 .vp-regalo__label {
@@ -2223,7 +2223,7 @@ addi-widget,
   box-sizing: border-box;
   padding: 0.7rem 0.9rem;
   border: 1px solid rgba(12, 68, 51, 0.25);
-  background: #F5F0E8;
+  background: #FCF9F6;
   color: #0C4433;
   font-size: 1.2rem;
   font-family: inherit;

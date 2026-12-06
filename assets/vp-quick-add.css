@@ -9,7 +9,7 @@
 
 /* ── Ventana ── */
 .quick-add-modal__content {
-  background-color: #F5F0E8;
+  background-color: #FCF9F6;
   border-radius: 0;
   box-sizing: border-box;
   overflow-x: hidden;
@@ -65,7 +65,7 @@
   --modal-padding: 0;
   padding: 0;
   overflow-x: hidden;
-  background-color: #F5F0E8;
+  background-color: #FCF9F6;
   width: 100%;
   max-width: 100%;
   box-sizing: border-box;
@@ -239,7 +239,7 @@ quick-add-modal .swatch-input + label {
 quick-add-modal .swatch-input__input:checked + label {
   background-color: #0C4433;
   border-color: #0C4433;
-  color: #F5F0E8;
+  color: #FCF9F6;
 }
 
 /* ── Fila cantidad + carrito ── */
@@ -301,7 +301,7 @@ quick-add-modal [name='add'] {
 quick-add-modal .product-form__cart-submit:hover,
 quick-add-modal [name='add']:hover {
   background-color: #0C4433;
-  color: #F5F0E8;
+  color: #FCF9F6;
 }
 
 /* ── Botón "Comprar ahora" ── */
@@ -314,7 +314,7 @@ quick-add-modal .shopify-payment-button__button {
 
 /* ── Botón cierre ── */
 .quick-add-modal__toggle {
-  background-color: #F5F0E8;
+  background-color: #FCF9F6;
   border: 1px solid rgba(12, 68, 51, 0.2);
   border-radius: 0;
   color: #0C4433;
@@ -333,7 +333,7 @@ quick-add-modal .shopify-payment-button__button {
 
 .quick-add-modal__toggle:hover {
   background-color: #6B1420;
-  color: #F5F0E8;
+  color: #FCF9F6;
 }
 
 /* ── Hipervínculos: todos naranjas ── */

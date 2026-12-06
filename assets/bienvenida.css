@@ -18,7 +18,7 @@
 }
 
 body.bienvenida-page {
-  background: #F5F1EA;
+  background: #FCF9F6;
   font-family: 'Chivo Mono', 'Courier New', monospace;
   color: #1d4538;
   min-height: 100vh;
@@ -100,7 +100,7 @@ body.bienvenida-page {
   display: block;
   width: fit-content;
   background: #1d4538;
-  color: #F5F1EA;
+  color: #FCF9F6;
   padding: 1.6rem 3.6rem;
   text-decoration: none;
   font-family: 'Chivo Mono', monospace;
