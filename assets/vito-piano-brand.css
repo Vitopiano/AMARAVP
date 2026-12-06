@@ -824,7 +824,7 @@ h1, h2, .h0, .h1, .h2 {
 .product__title .h1 {
   font-family: 'Cormorant Garamond', serif !important;
   font-weight: 500 !important;
-  font-size: clamp(2.9rem, 4.5vw, 4.1rem) !important;
+  font-size: clamp(2.755rem, 4.275vw, 3.895rem) !important; /* 5% más pequeño */
   line-height: 1 !important;
   letter-spacing: normal !important;
   word-break: break-word;
