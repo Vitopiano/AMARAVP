@@ -268,7 +268,7 @@ a.product__text {
 
 .product__accordion .accordion__content {
   padding: 0 1rem;
-  font-size: 0.9em; /* textos de acordeones del producto 10% más pequeños */
+  font-size: 0.8em; /* textos de acordeones del producto 20% más pequeños */
 }
 
 .product .price .badge {
