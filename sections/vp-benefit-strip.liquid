@@ -1,0 +1,100 @@
+{%- comment -%}
+  Vito Piano — Franja de beneficios (iconos de línea, 4 columnas).
+  Cada columna es un bloque editable: icono, título, texto y enlace opcional.
+{%- endcomment -%}
+<style>
+  #vp-benefits-{{ section.id }} { background: {{ section.settings.bg_color }}; color: {{ section.settings.text_color }}; padding: {{ section.settings.padding_top }}px 0 {{ section.settings.padding_bottom }}px; border-top: 1px solid rgba(12,68,51,0.10); }
+  #vp-benefits-{{ section.id }} .vp-ben__grid { list-style: none; margin: 0 auto; padding: 0 2rem; max-width: 120rem; display: grid; grid-template-columns: repeat(2, 1fr); gap: 3.2rem 1.6rem; }
+  #vp-benefits-{{ section.id }} .vp-ben__item { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 0.9rem; }
+  #vp-benefits-{{ section.id }} .vp-ben__icon { width: 3.6rem; height: 3.6rem; stroke: {{ section.settings.icon_color }}; fill: none; stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
+  #vp-benefits-{{ section.id }} .vp-ben__title { margin: 0.4rem 0 0; font-family: 'Chivo Mono', 'Courier New', monospace; font-size: 1.15rem; letter-spacing: 0.14em; text-transform: uppercase; color: {{ section.settings.text_color }}; }
+  #vp-benefits-{{ section.id }} .vp-ben__text { margin: 0; max-width: 26rem; font-size: 1.3rem; line-height: 1.55; color: {{ section.settings.text_color }}; opacity: 0.8; }
+  #vp-benefits-{{ section.id }} a.vp-ben__item { text-decoration: none; color: inherit; }
+  #vp-benefits-{{ section.id }} a.vp-ben__item:hover .vp-ben__title, #vp-benefits-{{ section.id }} a.vp-ben__item:focus-visible .vp-ben__title { text-decoration: underline; text-underline-offset: 0.4rem; }
+  @media screen and (min-width: 990px) {
+    #vp-benefits-{{ section.id }} .vp-ben__grid { grid-template-columns: repeat({{ section.blocks.size | at_most: 4 | at_least: 1 }}, 1fr); gap: 2.4rem; }
+  }
+</style>
+
+<div id="vp-benefits-{{ section.id }}">
+  <ul class="vp-ben__grid" role="list">
+    {%- for block in section.blocks -%}
+      {%- capture vp_ben_inner -%}
+        <svg class="vp-ben__icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+          {%- case block.settings.icon -%}
+            {%- when 'chat' -%}
+              <path d="M10 8h28a3 3 0 0 1 3 3v18a3 3 0 0 1-3 3H22l-8 7v-7h-4a3 3 0 0 1-3-3V11a3 3 0 0 1 3-3z"/><path d="M16 18h16M16 24h10"/>
+            {%- when 'bag' -%}
+              <path d="M10 15h28l2 26H8z"/><path d="M17 20v-5a7 7 0 0 1 14 0v5"/>
+            {%- when 'return' -%}
+              <path d="M8 18l16-8 16 8v20H8z"/><path d="M8 18l16 8 16-8M24 26v12"/><path d="M19 31h-4m0 0l2-2m-2 2l2 2"/>
+            {%- when 'card' -%}
+              <rect x="6" y="11" width="36" height="26" rx="3"/><path d="M6 19h36M12 28h8M12 32h5"/><rect x="29" y="26" width="9" height="7" rx="1"/><path d="M31 26v-2a2.5 2.5 0 0 1 5 0v2"/>
+            {%- when 'truck' -%}
+              <path d="M5 13h23v20H5zM28 19h8l7 7v7H28z"/><circle cx="14" cy="35" r="3.5"/><circle cx="36" cy="35" r="3.5"/>
+            {%- when 'ruler' -%}
+              <path d="M7 31L31 7l10 10L17 41z"/><path d="M14 24l4 4M20 18l4 4M26 12l4 4"/>
+            {%- when 'hand' -%}
+              <path d="M24 40c-9-7-15-12-15-19a8 8 0 0 1 15-4 8 8 0 0 1 15 4c0 7-6 12-15 19z"/>
+          {%- endcase -%}
+        </svg>
+        {%- if block.settings.title != blank -%}<h3 class="vp-ben__title">{{ block.settings.title }}</h3>{%- endif -%}
+        {%- if block.settings.text != blank -%}<p class="vp-ben__text">{{ block.settings.text }}</p>{%- endif -%}
+      {%- endcapture -%}
+      <li {{ block.shopify_attributes }}>
+        {%- if block.settings.link != blank -%}
+          <a class="vp-ben__item" href="{{ block.settings.link }}"{% if block.settings.link contains 'wa.me' or block.settings.link contains 'http' %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ vp_ben_inner }}</a>
+        {%- else -%}
+          <div class="vp-ben__item">{{ vp_ben_inner }}</div>
+        {%- endif -%}
+      </li>
+    {%- endfor -%}
+  </ul>
+</div>
+
+{% schema %}
+{
+  "name": "Franja de beneficios",
+  "tag": "section",
+  "class": "section",
+  "max_blocks": 6,
+  "settings": [
+    { "type": "color", "id": "bg_color", "label": "Color de fondo", "default": "#F7F2EB" },
+    { "type": "color", "id": "text_color", "label": "Color del texto", "default": "#0C4433" },
+    { "type": "color", "id": "icon_color", "label": "Color de los iconos", "default": "#0C4433" },
+    { "type": "range", "id": "padding_top", "label": "Espacio superior", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 48 },
+    { "type": "range", "id": "padding_bottom", "label": "Espacio inferior", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 48 }
+  ],
+  "blocks": [
+    {
+      "type": "benefit",
+      "name": "Beneficio",
+      "settings": [
+        { "type": "select", "id": "icon", "label": "Icono", "default": "chat", "options": [
+          { "value": "chat", "label": "Chat" },
+          { "value": "bag", "label": "Bolsa" },
+          { "value": "return", "label": "Cambios (caja)" },
+          { "value": "card", "label": "Pago seguro" },
+          { "value": "truck", "label": "Camión" },
+          { "value": "ruler", "label": "Regla" },
+          { "value": "hand", "label": "Corazón" }
+        ] },
+        { "type": "text", "id": "title", "label": "Título", "default": "Beneficio" },
+        { "type": "textarea", "id": "text", "label": "Texto", "default": "Texto corto." },
+        { "type": "url", "id": "link", "label": "Enlace (opcional)" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Franja de beneficios",
+      "blocks": [
+        { "type": "benefit", "settings": { "icon": "chat", "title": "¿Necesitas ayuda?", "text": "Te asesoramos por WhatsApp." } },
+        { "type": "benefit", "settings": { "icon": "bag", "title": "Envíos", "text": "Bogotá en 2 a 3 días hábiles. Envío gratis desde $600.000." } },
+        { "type": "benefit", "settings": { "icon": "return", "title": "Cambios", "text": "30 días para cambiar talla o color. El envío de la devolución va por nuestra cuenta." } },
+        { "type": "benefit", "settings": { "icon": "card", "title": "Pago seguro", "text": "Paga con Bold o en cuotas con Addi." } }
+      ]
+    }
+  ]
+}
+{% endschema %}
