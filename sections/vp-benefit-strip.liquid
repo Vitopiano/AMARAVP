@@ -12,11 +12,34 @@
   #vp-benefits-{{ section.id }} .vp-ben__text { margin: 0; max-width: 26rem; font-size: 1.3rem; line-height: 1.55; color: {{ section.settings.text_color }}; opacity: 0.8; }
   #vp-benefits-{{ section.id }} a.vp-ben__item { text-decoration: none; color: inherit; }
   #vp-benefits-{{ section.id }} a.vp-ben__item:hover .vp-ben__title, #vp-benefits-{{ section.id }} a.vp-ben__item:focus-visible .vp-ben__title { text-decoration: underline; text-underline-offset: 0.4rem; }
+  @media screen and (max-width: 989px) {
+    #vp-benefits-{{ section.id }} { padding: 40px 0; }
+    #vp-benefits-{{ section.id }} .vp-ben__grid { padding: 0 20px; gap: 32px 16px; align-items: start; }
+    #vp-benefits-{{ section.id }} .vp-ben__grid > li { order: var(--vp-ben-order, 0); }
+    #vp-benefits-{{ section.id }} .vp-ben__item { gap: 0; }
+    #vp-benefits-{{ section.id }} .vp-ben__icon { margin: 0 0 12px; }
+    #vp-benefits-{{ section.id }} .vp-ben__title { margin: 0; line-height: 1.3; }
+    #vp-benefits-{{ section.id }} .vp-ben__text { margin: 8px 0 0; line-height: 1.5; text-wrap: balance; }
+  }
   @media screen and (min-width: 990px) {
     #vp-benefits-{{ section.id }} .vp-ben__grid { grid-template-columns: repeat({{ section.blocks.size | at_most: 4 | at_least: 1 }}, 1fr); gap: 2.4rem; }
   }
 </style>
 
+{%- comment -%}
+  Orden en celular (menos de 990px): las tarjetas se emparejan por largo de texto,
+  para que cada fila de la cuadrícula 2x2 tenga textos parecidos. Dentro de cada pareja
+  se respeta el orden del editor. En escritorio se mantiene el orden del editor.
+{%- endcomment -%}
+{%- liquid
+  assign vp_keys = ''
+  for block in section.blocks
+    assign vp_len = block.settings.text | size | plus: 100000
+    assign vp_idx = forloop.index0 | plus: 1000
+    assign vp_keys = vp_keys | append: vp_len | append: '-' | append: vp_idx | append: ','
+  endfor
+  assign vp_sorted = vp_keys | split: ',' | sort
+-%}
 <div id="vp-benefits-{{ section.id }}">
   <ul class="vp-ben__grid" role="list">
     {%- for block in section.blocks -%}
@@ -42,7 +65,31 @@
         {%- if block.settings.title != blank -%}<h3 class="vp-ben__title">{{ block.settings.title }}</h3>{%- endif -%}
         {%- if block.settings.text != blank -%}<p class="vp-ben__text">{{ block.settings.text | replace: '$600.000', vp_umbral }}</p>{%- endif -%}
       {%- endcapture -%}
-      <li {{ block.shopify_attributes }}>
+      {%- liquid
+        assign vp_me = forloop.index0 | plus: 1000
+        assign vp_rank = 0
+        for k in vp_sorted
+          assign k_idx = k | split: '-' | last | plus: 0
+          if k_idx == vp_me
+            assign vp_rank = forloop.index0
+          endif
+        endfor
+        assign vp_pair = vp_rank | divided_by: 2
+        assign vp_mod = vp_rank | modulo: 2
+        if vp_mod == 0
+          assign vp_mate = vp_rank | plus: 1
+        else
+          assign vp_mate = vp_rank | minus: 1
+        endif
+        assign vp_order = vp_pair | times: 2
+        if vp_mate < vp_sorted.size
+          assign mate_idx = vp_sorted[vp_mate] | split: '-' | last | plus: 0
+          if mate_idx < vp_me
+            assign vp_order = vp_order | plus: 1
+          endif
+        endif
+      -%}
+      <li style="--vp-ben-order: {{ vp_order }};" {{ block.shopify_attributes }}>
         {%- if block.settings.link != blank -%}
           <a class="vp-ben__item" href="{{ block.settings.link }}"{% if block.settings.link contains 'wa.me' or block.settings.link contains 'http' %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ vp_ben_inner }}</a>
         {%- else -%}
