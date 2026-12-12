@@ -54,6 +54,25 @@
   endif
 
   assign columns_mobile_int = section.settings.columns_mobile | plus: 0
+
+  # Vito Piano: nunca mostrar una fila incompleta en la grilla.
+  # Se recorta a un múltiplo que llene las filas en escritorio y en móvil.
+  # El resto se ve con el botón "Ver todos los productos".
+  unless section.settings.enable_desktop_slider
+    assign vp_row = section.settings.columns_desktop
+    assign vp_mod = vp_row | modulo: columns_mobile_int
+    if vp_mod != 0
+      assign vp_row = vp_row | times: columns_mobile_int
+    endif
+    if products_to_display > vp_row
+      assign vp_full = products_to_display | divided_by: vp_row | times: vp_row
+      if vp_full < products_to_display
+        assign products_to_display = vp_full
+        assign more_in_collection = true
+      endif
+    endif
+  endunless
+
   assign show_mobile_slider = false
   if section.settings.swipe_on_mobile and products_to_display > columns_mobile_int
     assign show_mobile_slider = true
@@ -102,7 +121,7 @@
         aria-label="{{ 'general.slider.name' | t }}"
       >
         {% assign skip_card_product_styles = false %}
-        {%- for product in section.settings.collection.products limit: section.settings.products_to_show -%}
+        {%- for product in section.settings.collection.products limit: products_to_display -%}
           <li
             id="Slide-{{ section.id }}-{{ forloop.index }}"
             class="grid__item{% if show_mobile_slider or show_desktop_slider %} slider__slide{% endif %}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
