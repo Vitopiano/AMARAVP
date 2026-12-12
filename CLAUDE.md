@@ -20,6 +20,13 @@
 4. Para saber qué está en vivo, no uses `theme_bash`. Mira el sitio público o el historial de `main`.
    Comprobación rápida: el CSS que sirve `https://vitopiano.com` (minificado) debe tener los valores del último commit.
 
+## Cuando Shopify rechaza un archivo
+
+- La sincronización con GitHub rechaza en silencio los archivos inválidos, y con ellos la plantilla JSON que los usa. El push no falla, pero la tienda no cambia.
+- Comprobación rápida para una sección: `https://vitopiano.com/?section_id=<nombre-del-archivo>` devuelve 404 si la sección no llegó.
+- Para ver el motivo, sube el archivo a un tema **no publicado** con `theme_bash` y luego `theme_commit`: los `pushErrors` dicen qué falla. Ejemplo ya visto: el nombre de una sección (y de sus presets) no puede pasar de 25 caracteres.
+- Shopify solo sincroniza los archivos que cambian en cada commit. Si una plantilla fue rechazada, después de arreglar la causa hay que volver a modificarla y subirla.
+
 ## Notas
 
 - `core.autocrlf=true` en Windows y `.gitattributes` con `* text=auto`. En la carpeta los archivos tienen CRLF y en GitHub, LF. Es normal.
