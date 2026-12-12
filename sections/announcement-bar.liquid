@@ -85,6 +85,22 @@
     <div class="vito-ticker__track">
       {%- for i in (1..2) -%}
         {%- for ticker_block in section.blocks -%}
+          {%- comment -%}Vito Piano: fechas opcionales de inicio y fin (AAAA-MM-DD), en la zona horaria de la tienda.{%- endcomment -%}
+          {%- liquid
+            assign vp_today = 'now' | date: '%Y%m%d' | plus: 0
+            if ticker_block.settings.start_date != blank
+              assign vp_start = ticker_block.settings.start_date | remove: '-' | plus: 0
+              if vp_today < vp_start
+                continue
+              endif
+            endif
+            if ticker_block.settings.end_date != blank
+              assign vp_end = ticker_block.settings.end_date | remove: '-' | plus: 0
+              if vp_today > vp_end
+                continue
+              endif
+            endif
+          -%}
           <span class="vito-ticker__item{% if ticker_block.settings.highlight %} vito-ticker__item--accent{% endif %}"{% if i == 2 %} aria-hidden="true"{% endif %} {{ ticker_block.shopify_attributes }}>{{ ticker_block.settings.text | replace: '$600.000', vp_umbral | escape }}</span>
           <span class="vito-ticker__dot" aria-hidden="true">&middot;</span>
         {%- endfor -%}
@@ -282,6 +298,19 @@
           "id": "highlight",
           "label": "Resaltar en color de acento (solo modo ticker)",
           "default": false
+        },
+        {
+          "type": "text",
+          "id": "start_date",
+          "label": "Mostrar desde (AAAA-MM-DD, opcional)",
+          "placeholder": "2026-12-01"
+        },
+        {
+          "type": "text",
+          "id": "end_date",
+          "label": "Mostrar hasta (AAAA-MM-DD, opcional)",
+          "info": "El último día en que se muestra el anuncio. Después desaparece solo.",
+          "placeholder": "2026-12-20"
         }
       ]
     }
