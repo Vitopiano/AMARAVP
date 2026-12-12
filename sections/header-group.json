@@ -61,20 +61,9 @@
             "link": "",
             "highlight": false
           }
-        },
-        "vp_feria_eva": {
-          "type": "announcement",
-          "settings": {
-            "text": "Visítanos en la Feria EVA · Pabellón 94, stand 161 · Hasta el 20 de diciembre",
-            "link": "",
-            "highlight": true,
-            "start_date": "",
-            "end_date": "2026-12-20"
-          }
         }
       },
       "block_order": [
-        "vp_feria_eva",
         "announcement_YNPgLe",
         "f3b6e7a1-2c4d-4e9a-8b1f-6a2d9c5e7b30",
         "announcement_aGWmte",
