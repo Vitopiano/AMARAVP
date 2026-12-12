@@ -423,16 +423,19 @@
       "settings": {
         "show_banner": true,
         "end_date": "2026-12-20",
-        "image_alt": "",
-        "crop": "center",
+        "image_alt": "Ilustración del sastre de Vito Piano sosteniendo un saco verde de media cremallera junto a un perchero con sacos",
+        "crop": "top",
         "eyebrow": "STAND 161 · 16 AL 20 DE DICIEMBRE",
         "heading": "Vito llega a Eva <em>con algo nuevo.</em>",
         "show_button": false,
         "button_label": "Ver las novedades",
         "button_link": "shopify://collections/novedades",
-        "bg_color": "#0C4433",
-        "text_color": "#FCF9F5",
-        "overlay_opacity": 35
+        "bg_color": "#FDF9EE",
+        "text_color": "#0C4433",
+        "overlay_opacity": 0,
+        "image": "shopify://shop_images/vito-feria-eva-sastre.jpg",
+        "mobile_layout": "stacked",
+        "mobile_focus": "right"
       }
     }
   },

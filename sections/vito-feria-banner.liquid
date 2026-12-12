@@ -30,6 +30,28 @@
       assign vp_pos = 'center center'
   endcase
 
+  case section.settings.mobile_focus
+    when 'left'
+      assign vp_pos_x = 'left'
+    when 'right'
+      assign vp_pos_x = 'right'
+    else
+      assign vp_pos_x = 'center'
+  endcase
+  assign vp_pos_y = vp_pos | split: ' ' | last
+  assign vp_stacked = false
+  if section.settings.mobile_layout == 'stacked'
+    assign vp_stacked = true
+  endif
+
+  # Botón al pasar el mouse: fondo del color del texto y letras que contrasten con él
+  assign vp_text_brightness = section.settings.text_color | color_brightness
+  if vp_text_brightness > 128
+    assign vp_btn_hover_text = '#0C4433'
+  else
+    assign vp_btn_hover_text = '#FCF9F5'
+  endif
+
   assign img = section.settings.image
   assign img_mobile = section.settings.image_mobile | default: img
   assign vp_alt = section.settings.image_alt | escape
@@ -41,6 +63,7 @@
     #vp-feria-{{ section.id }} { position: relative; display: flex; align-items: flex-end; justify-content: center; height: 460px; overflow: hidden; background-color: {{ section.settings.bg_color }}; color: {{ section.settings.text_color }}; }
     #vp-feria-{{ section.id }} .vp-feria__media { position: absolute; inset: 0; margin: 0; }
     #vp-feria-{{ section.id }} .vp-feria__media img { width: 100%; height: 100%; object-fit: cover; object-position: {{ vp_pos }}; display: block; }
+    #vp-feria-{{ section.id }} .vp-feria__media--mobile img { object-position: {{ vp_pos_x }} {{ vp_pos_y }}; }
     #vp-feria-{{ section.id }} .vp-feria__media--desktop { display: none; }
     #vp-feria-{{ section.id }} .vp-feria__overlay { position: absolute; inset: 0; background-color: #0C4433; opacity: {{ vp_overlay }}; }
     #vp-feria-{{ section.id }} .vp-feria__content { position: relative; z-index: 1; width: 100%; padding: 2.4rem 2.4rem 4rem; text-align: center; }
@@ -49,14 +72,25 @@
     #vp-feria-{{ section.id }} .vp-feria__title em { font-style: italic; }
     #vp-feria-{{ section.id }} .vp-feria__cta { margin-top: 2.4rem; }
     #vp-feria-{{ section.id }} .vp-feria__button { display: inline-block; padding: 1.3rem 2.8rem; border: 1px solid currentColor; border-radius: 0; background: transparent; color: inherit; font-family: 'Chivo Mono', 'Courier New', monospace; font-size: 1.2rem; letter-spacing: 0.16em; text-transform: uppercase; text-decoration: none; white-space: nowrap; transition: background-color 0.2s ease, color 0.2s ease; }
-    #vp-feria-{{ section.id }} .vp-feria__button:hover { background-color: {{ section.settings.text_color }}; color: #0C4433; }
+    #vp-feria-{{ section.id }} .vp-feria__button:hover { background-color: {{ section.settings.text_color }}; color: {{ vp_btn_hover_text }}; }
     #vp-feria-{{ section.id }} .vp-feria__button:focus-visible { outline: 2px solid {{ section.settings.text_color }}; outline-offset: 4px; }
+
+    {%- if vp_stacked %}
+    @media screen and (max-width: 749px) {
+      #vp-feria-{{ section.id }} { flex-direction: column; align-items: stretch; justify-content: flex-start; }
+      #vp-feria-{{ section.id }} .vp-feria__content { order: -1; flex: 0 0 auto; padding: 2.4rem 2.4rem 1.2rem; }
+      #vp-feria-{{ section.id }} .vp-feria__eyebrow { margin-bottom: 1rem; }
+      #vp-feria-{{ section.id }} .vp-feria__cta { margin-top: 1.6rem; }
+      #vp-feria-{{ section.id }} .vp-feria__media--mobile { position: relative; inset: auto; flex: 1 1 auto; min-height: 0; }
+      #vp-feria-{{ section.id }} .vp-feria__overlay { display: none; }
+    }
+    {%- endif %}
 
     @media screen and (min-width: 750px) {
       #vp-feria-{{ section.id }} { justify-content: flex-start; height: clamp(480px, 65vh, 720px); height: clamp(480px, 65svh, 720px); }
       #vp-feria-{{ section.id }} .vp-feria__media--mobile { display: none; }
       #vp-feria-{{ section.id }} .vp-feria__media--desktop { display: block; }
-      #vp-feria-{{ section.id }} .vp-feria__content { width: auto; max-width: 72rem; padding: 4.8rem clamp(4.8rem, 6vw, 9.6rem) clamp(4.8rem, 7vh, 8rem); text-align: left; }
+      #vp-feria-{{ section.id }} .vp-feria__content { width: auto; max-width: min(72rem, 50%); padding: 4.8rem clamp(4.8rem, 6vw, 9.6rem) clamp(4.8rem, 7vh, 8rem); text-align: left; }
       #vp-feria-{{ section.id }} .vp-feria__title { font-size: clamp(3.2rem, 5vw, 5.6rem); }
     }
 
@@ -75,7 +109,7 @@
         {{ img | image_url: width: 2400 | image_tag: loading: 'eager', fetchpriority: 'high', widths: '750, 1000, 1400, 1800, 2400', sizes: '100vw', alt: vp_alt }}
       </div>
     {%- endif -%}
-    {%- if img != blank or img_mobile != blank -%}
+    {%- if section.settings.overlay_opacity > 0 and img != blank or section.settings.overlay_opacity > 0 and img_mobile != blank -%}
       <div class="vp-feria__overlay" aria-hidden="true"></div>
     {%- endif -%}
 
@@ -111,6 +145,15 @@
       { "value": "center", "label": "Centro" },
       { "value": "bottom", "label": "Abajo" }
     ] },
+    { "type": "select", "id": "mobile_layout", "label": "Diseño en celular", "default": "overlay", "options": [
+      { "value": "overlay", "label": "Texto sobre la foto" },
+      { "value": "stacked", "label": "Texto arriba, foto abajo" }
+    ] },
+    { "type": "select", "id": "mobile_focus", "label": "Encuadre horizontal en celular", "default": "center", "options": [
+      { "value": "left", "label": "Izquierda" },
+      { "value": "center", "label": "Centro" },
+      { "value": "right", "label": "Derecha" }
+    ] },
     { "type": "header", "content": "Textos" },
     { "type": "text", "id": "eyebrow", "label": "Línea pequeña", "default": "STAND 161 · 16 AL 20 DE DICIEMBRE" },
     { "type": "inline_richtext", "id": "heading", "label": "Titular", "default": "Vito llega a Eva <em>con algo nuevo.</em>", "info": "Lo que pongas en cursiva se ve en cursiva." },
@@ -118,7 +161,7 @@
     { "type": "text", "id": "button_label", "label": "Texto del botón", "default": "Ver las novedades" },
     { "type": "url", "id": "button_link", "label": "Enlace del botón" },
     { "type": "header", "content": "Colores" },
-    { "type": "color", "id": "bg_color", "label": "Fondo cuando no hay foto", "default": "#0C4433" },
+    { "type": "color", "id": "bg_color", "label": "Color de fondo", "default": "#0C4433", "info": "Se ve cuando no hay foto y detrás del texto en el diseño de celular \"Texto arriba, foto abajo\"." },
     { "type": "color", "id": "text_color", "label": "Color del texto", "default": "#FCF9F5" },
     { "type": "range", "id": "overlay_opacity", "label": "Opacidad de la capa verde sobre la foto", "min": 0, "max": 90, "step": 5, "unit": "%", "default": 35 }
   ],
