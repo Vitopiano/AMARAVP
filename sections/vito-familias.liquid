@@ -1,0 +1,216 @@
+{%- comment -%}
+  Vito Piano: chaquetas por familia. Una tarjeta por familia con sus colores.
+  Cada tarjeta es un bloque con una colección "Familia …" (por ejemplo, familia-cocora).
+  - Foto: la del primer producto de la familia, o la que se elija en el bloque.
+  - Colores: uno por producto de la familia. El nombre sale del título del producto
+    (lo que va después de "Chaqueta <Familia>"). Al pasar el mouse cambia la foto;
+    al hacer clic abre esa chaqueta.
+  - Filas siempre llenas: se muestran tarjetas en múltiplos de 4 (escritorio) y 2 (celular).
+{%- endcomment -%}
+{%- liquid
+  assign vp_total = section.blocks.size
+  if vp_total > 4
+    assign vp_total = vp_total | divided_by: 4 | times: 4
+  endif
+-%}
+<style>
+  #vp-fam-{{ section.id }} { padding: {{ section.settings.padding_top }}px 0 {{ section.settings.padding_bottom }}px; }
+  #vp-fam-{{ section.id }} .vp-fam__title { margin: 0 0 2.4rem; }
+  #vp-fam-{{ section.id }} .vp-fam__grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 2.4rem 1.2rem; }
+  #vp-fam-{{ section.id }} .vp-fam__media { position: relative; display: block; aspect-ratio: 4 / 5; overflow: hidden; background: rgba(12,68,51,0.05); }
+  #vp-fam-{{ section.id }} .vp-fam__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity 0.25s ease; }
+  #vp-fam-{{ section.id }} .vp-fam__info { padding-top: 1.2rem; text-align: center; }
+  #vp-fam-{{ section.id }} .vp-fam__name { margin: 0; }
+  #vp-fam-{{ section.id }} .vp-fam__name a { color: inherit; text-decoration: none; }
+  #vp-fam-{{ section.id }} .vp-fam__name a:hover { text-decoration: underline; text-underline-offset: 0.3rem; }
+  #vp-fam-{{ section.id }} .vp-fam__price { margin: 0.6rem 0 0; font-size: 1.4rem; }
+  #vp-fam-{{ section.id }} .vp-fam__swatches { list-style: none; margin: 1.1rem 0 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.8rem; }
+  #vp-fam-{{ section.id }} .vp-fam__sw { display: block; width: 2.2rem; height: 2.2rem; border-radius: 50%; background: var(--sw); box-shadow: inset 0 0 0 1px rgba(28,28,26,0.18); outline: 1px solid transparent; outline-offset: 2px; transition: outline-color 0.2s ease; }
+  #vp-fam-{{ section.id }} .vp-fam__sw:hover,
+  #vp-fam-{{ section.id }} .vp-fam__sw:focus-visible,
+  #vp-fam-{{ section.id }} .vp-fam__sw[aria-current="true"] { outline-color: #1C1C1A; }
+  #vp-fam-{{ section.id }} .vp-fam__count { margin: 0.8rem 0 0; font-family: var(--vp-font-mono); font-size: 1.1rem; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.7; }
+  #vp-fam-{{ section.id }} .collection__view-all { margin-top: 3.2rem; }
+  @media screen and (min-width: 750px) {
+    #vp-fam-{{ section.id }} .vp-fam__grid { grid-template-columns: repeat(4, 1fr); gap: 3.2rem 1.6rem; }
+  }
+</style>
+
+<div id="vp-fam-{{ section.id }}" class="color-{{ section.settings.color_scheme }} gradient">
+  <div class="page-width">
+    {%- if section.settings.title != blank -%}
+      <h2 class="vp-fam__title title {{ section.settings.heading_size }}">{{ section.settings.title | escape }}</h2>
+    {%- endif -%}
+
+    <ul class="vp-fam__grid" role="list">
+      {%- for block in section.blocks limit: vp_total -%}
+        {%- liquid
+          assign fam = block.settings.collection
+          assign fam_name = block.settings.name
+          if fam_name == blank and fam != blank
+            assign fam_name = fam.title | remove_first: 'Familia ' | strip
+          endif
+          assign prefix = section.settings.prefix | strip
+          assign card_title = fam_name
+          if prefix != blank
+            assign card_title = prefix | append: ' ' | append: fam_name
+          endif
+          assign first_product = fam.products.first
+          assign main_img = block.settings.image | default: first_product.featured_image
+          assign price_min = 0
+          assign n_colors = 0
+        -%}
+        <li class="vp-fam__card" data-vp-fam-card {{ block.shopify_attributes }}>
+          <a class="vp-fam__media" href="{{ fam.url }}" tabindex="-1" aria-hidden="true">
+            {%- if main_img != blank -%}
+              {{ main_img | image_url: width: 800 | image_tag: loading: 'lazy', widths: '300, 400, 600, 800', sizes: '(min-width: 750px) 25vw, 50vw', alt: '', class: 'vp-fam__img' }}
+            {%- else -%}
+              {{ 'product-apparel-1' | placeholder_svg_tag: 'placeholder-svg' }}
+            {%- endif -%}
+          </a>
+          <div class="vp-fam__info">
+            <h3 class="vp-fam__name card__heading h5"><a href="{{ fam.url }}">{{ card_title | escape }}</a></h3>
+
+            {%- capture swatches -%}
+              {%- for p in fam.products limit: 12 -%}
+                {%- liquid
+                  if price_min == 0 or p.price_min < price_min
+                    assign price_min = p.price_min
+                  endif
+                  assign n_colors = n_colors | plus: 1
+                  assign color_name = p.title | split: '|' | first | remove_first: 'Chaqueta' | remove_first: fam_name | strip | capitalize
+                  assign parts = color_name | downcase | split: ' - '
+                  assign sw = ''
+                  for part in parts
+                    assign w = part | strip
+                    case w
+                      when 'azul' or 'azul marino'
+                        assign hex = '#1F2F4F'
+                      when 'café' or 'cafe' or 'tabaco'
+                        assign hex = '#6B4A2F'
+                      when 'beige' or 'arena' or 'crudo'
+                        assign hex = '#D8C6A5'
+                      when 'negra' or 'negro'
+                        assign hex = '#1C1C1A'
+                      when 'verde' or 'verde militar' or 'oliva'
+                        assign hex = '#3F4A33'
+                      when 'vinotinto' or 'burdeos'
+                        assign hex = '#431424'
+                      when 'naranja' or 'terracota'
+                        assign hex = '#E25027'
+                      when 'camel'
+                        assign hex = '#B88A5A'
+                      when 'gris'
+                        assign hex = '#8C8C88'
+                      when 'blanco' or 'blanca'
+                        assign hex = '#F4F1EC'
+                      else
+                        assign hex = '#B5B0A6'
+                    endcase
+                    if sw == ''
+                      assign sw = hex
+                    else
+                      assign sw = 'linear-gradient(135deg, ' | append: sw | append: ' 50%, ' | append: hex | append: ' 50%)'
+                    endif
+                  endfor
+                -%}
+                <li>
+                  <a class="vp-fam__sw" href="{{ p.url }}" style="--sw: {{ sw }};" title="{{ color_name | escape }}" aria-label="{{ p.title | escape }}"{% if p.featured_image %} data-vp-fam-src="{{ p.featured_image | image_url: width: 800 }}"{% endif %}></a>
+                </li>
+              {%- endfor -%}
+            {%- endcapture -%}
+
+            {%- if price_min > 0 -%}
+              <p class="vp-fam__price price-item">
+                {%- if settings.currency_code_enabled -%}{{ price_min | money_with_currency }}{%- else -%}{{ price_min | money }}{%- endif -%}
+              </p>
+            {%- endif -%}
+            <ul class="vp-fam__swatches" role="list">{{ swatches }}</ul>
+            {%- if n_colors > 1 -%}
+              <p class="vp-fam__count">{{ n_colors }} {{ section.settings.colors_label | escape }}</p>
+            {%- endif -%}
+          </div>
+        </li>
+      {%- endfor -%}
+    </ul>
+
+    {%- if section.settings.view_all_label != blank and section.settings.view_all_link != blank -%}
+      <div class="center collection__view-all">
+        <a class="button" href="{{ section.settings.view_all_link }}">{{ section.settings.view_all_label | escape }}</a>
+      </div>
+    {%- endif -%}
+  </div>
+</div>
+
+<script>
+  (function () {
+    var root = document.getElementById('vp-fam-{{ section.id }}');
+    if (!root) return;
+    root.querySelectorAll('[data-vp-fam-card]').forEach(function (card) {
+      var img = card.querySelector('.vp-fam__img');
+      if (!img) return;
+      var original = { src: img.getAttribute('src'), srcset: img.getAttribute('srcset') };
+      function show(sw) {
+        var src = sw.getAttribute('data-vp-fam-src');
+        if (!src) return;
+        img.removeAttribute('srcset');
+        img.setAttribute('src', src);
+        card.querySelectorAll('.vp-fam__sw[aria-current]').forEach(function (el) { el.removeAttribute('aria-current'); });
+        sw.setAttribute('aria-current', 'true');
+      }
+      function reset() {
+        img.setAttribute('src', original.src);
+        if (original.srcset) img.setAttribute('srcset', original.srcset);
+        card.querySelectorAll('.vp-fam__sw[aria-current]').forEach(function (el) { el.removeAttribute('aria-current'); });
+      }
+      card.querySelectorAll('.vp-fam__sw').forEach(function (sw) {
+        sw.addEventListener('mouseenter', function () { show(sw); });
+        sw.addEventListener('focus', function () { show(sw); });
+      });
+      card.addEventListener('mouseleave', reset);
+    });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Vito · Chaquetas por familia",
+  "tag": "section",
+  "class": "section",
+  "max_blocks": 12,
+  "settings": [
+    { "type": "text", "id": "title", "label": "Título", "default": "Chaquetas" },
+    { "type": "select", "id": "heading_size", "label": "Tamaño del título", "default": "h1", "options": [
+      { "value": "h2", "label": "Pequeño" },
+      { "value": "h1", "label": "Mediano" },
+      { "value": "h0", "label": "Grande" }
+    ] },
+    { "type": "text", "id": "prefix", "label": "Palabra antes del nombre de la familia", "default": "Chaqueta" },
+    { "type": "text", "id": "colors_label", "label": "Texto después del número de colores", "default": "colores" },
+    { "type": "text", "id": "view_all_label", "label": "Texto del botón", "default": "Ver todos los productos" },
+    { "type": "url", "id": "view_all_link", "label": "Enlace del botón" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Colores", "default": "background-1" },
+    { "type": "range", "id": "padding_top", "label": "Espacio superior", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 36 },
+    { "type": "range", "id": "padding_bottom", "label": "Espacio inferior", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 36 }
+  ],
+  "blocks": [
+    {
+      "type": "familia",
+      "name": "Familia",
+      "settings": [
+        { "type": "collection", "id": "collection", "label": "Colección de la familia" },
+        { "type": "text", "id": "name", "label": "Nombre de la familia", "info": "Si lo dejas vacío, se toma del nombre de la colección sin la palabra \"Familia\"." },
+        { "type": "image_picker", "id": "image", "label": "Foto (opcional)", "info": "Si la dejas vacía, se usa la foto del primer producto." }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Vito · Chaquetas por familia",
+      "blocks": [
+        { "type": "familia" }, { "type": "familia" }, { "type": "familia" }, { "type": "familia" }
+      ]
+    }
+  ]
+}
+{% endschema %}
