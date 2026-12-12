@@ -1,0 +1,93 @@
+{%- comment -%}
+  Vito Piano: banner compacto del home.
+  Escritorio: texto a un lado y foto al otro, entre 450 y 520 px de alto.
+  Celular: la foto de fondo con el texto encima, menos de 450 px de alto.
+  Solo título, una línea y botón. Todo se edita desde el editor de temas.
+{%- endcomment -%}
+{%- liquid
+  assign img = section.settings.image
+  assign img_mobile = section.settings.image_mobile | default: img
+-%}
+<style>
+  #vp-bc-{{ section.id }} { position: relative; overflow: hidden; }
+  #vp-bc-{{ section.id }} .vp-bc__inner { display: grid; grid-template-columns: 1fr; height: {{ section.settings.height_mobile }}px; position: relative; }
+  #vp-bc-{{ section.id }} .vp-bc__media { position: absolute; inset: 0; margin: 0; background: rgba(12,68,51,0.08); }
+  #vp-bc-{{ section.id }} .vp-bc__media img { width: 100%; height: 100%; object-fit: cover; object-position: {{ section.settings.focal_x }}% {{ section.settings.focal_y }}%; display: block; }
+  #vp-bc-{{ section.id }} .vp-bc__media--desktop { display: none; }
+  #vp-bc-{{ section.id }} .vp-bc__media--mobile::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0) 35%, rgba(0,0,0,0.62) 100%); }
+  #vp-bc-{{ section.id }} .vp-bc__content { position: relative; z-index: 1; align-self: end; padding: 2.8rem 2.4rem 3.2rem; color: #FCF9F6; }
+  #vp-bc-{{ section.id }} .vp-bc__title { margin: 0; font-family: var(--vp-font-headline); font-weight: 400; font-size: clamp(3rem, 8vw, 3.6rem); line-height: 1.05; color: inherit; }
+  #vp-bc-{{ section.id }} .vp-bc__text { margin: 1rem 0 0; font-size: 1.5rem; line-height: 1.5; max-width: 38rem; color: inherit; opacity: 0.92; }
+  #vp-bc-{{ section.id }} .vp-bc__cta { margin-top: 2rem; }
+  #vp-bc-{{ section.id }} .vp-bc__content .button { background-color: #FCF9F6; color: #0C4433; border: 1px solid #FCF9F6; }
+
+  @media screen and (min-width: 750px) {
+    #vp-bc-{{ section.id }} .vp-bc__inner { grid-template-columns: {% if section.settings.image_side == 'left' %}1.15fr 1fr{% else %}1fr 1.15fr{% endif %}; height: {{ section.settings.height_desktop }}px; }
+    #vp-bc-{{ section.id }} .vp-bc__media--mobile { display: none; }
+    #vp-bc-{{ section.id }} .vp-bc__media--desktop { display: block; position: relative; inset: auto; height: 100%;{% if section.settings.image_side == 'left' %} order: -1;{% endif %} }
+    #vp-bc-{{ section.id }} .vp-bc__content { align-self: center; padding: 4rem clamp(3.2rem, 6vw, 8rem); color: rgb(var(--color-foreground)); }
+    #vp-bc-{{ section.id }} .vp-bc__title { font-size: clamp(3.6rem, 4.2vw, 5.2rem); }
+    #vp-bc-{{ section.id }} .vp-bc__text { font-size: 1.6rem; }
+    #vp-bc-{{ section.id }} .vp-bc__content .button { background-color: rgb(var(--color-button)); color: rgb(var(--color-button-text)); border-color: rgb(var(--color-button)); }
+  }
+</style>
+
+<div id="vp-bc-{{ section.id }}" class="color-{{ section.settings.color_scheme }} gradient">
+  <div class="vp-bc__inner">
+    <div class="vp-bc__media vp-bc__media--mobile">
+      {%- if img_mobile != blank -%}
+        {{ img_mobile | image_url: width: 1000 | image_tag: loading: 'eager', fetchpriority: 'high', widths: '400, 600, 800, 1000', sizes: '100vw', alt: img_mobile.alt | default: section.settings.title }}
+      {%- else -%}
+        {{ 'lifestyle-1' | placeholder_svg_tag: 'placeholder-svg' }}
+      {%- endif -%}
+    </div>
+
+    <div class="vp-bc__content">
+      {%- if section.settings.title != blank -%}
+        <h2 class="vp-bc__title">{{ section.settings.title | escape }}</h2>
+      {%- endif -%}
+      {%- if section.settings.text != blank -%}
+        <p class="vp-bc__text">{{ section.settings.text | escape }}</p>
+      {%- endif -%}
+      {%- if section.settings.button_label != blank -%}
+        <div class="vp-bc__cta">
+          <a class="button" href="{{ section.settings.button_link | default: '#' }}">{{ section.settings.button_label | escape }}</a>
+        </div>
+      {%- endif -%}
+    </div>
+
+    <div class="vp-bc__media vp-bc__media--desktop">
+      {%- if img != blank -%}
+        {{ img | image_url: width: 1600 | image_tag: loading: 'eager', widths: '600, 800, 1000, 1200, 1600', sizes: '55vw', alt: img.alt | default: section.settings.title }}
+      {%- else -%}
+        {{ 'lifestyle-1' | placeholder_svg_tag: 'placeholder-svg' }}
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Vito · Banner compacto",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Foto (ambiente o modelo)" },
+    { "type": "image_picker", "id": "image_mobile", "label": "Foto para celular (opcional)", "info": "Si la dejas vacía, se usa la misma foto." },
+    { "type": "range", "id": "focal_x", "label": "Encuadre horizontal de la foto", "min": 0, "max": 100, "step": 5, "unit": "%", "default": 50 },
+    { "type": "range", "id": "focal_y", "label": "Encuadre vertical de la foto", "min": 0, "max": 100, "step": 5, "unit": "%", "default": 25 },
+    { "type": "select", "id": "image_side", "label": "Lado de la foto en escritorio", "default": "right", "options": [
+      { "value": "right", "label": "Derecha" },
+      { "value": "left", "label": "Izquierda" }
+    ] },
+    { "type": "text", "id": "title", "label": "Título", "default": "Chaqueta Vivaldi" },
+    { "type": "text", "id": "text", "label": "Línea de texto", "default": "Dril de algodón y cuello en pana. Hecha a mano en Colombia." },
+    { "type": "text", "id": "button_label", "label": "Texto del botón", "default": "Ver la Vivaldi" },
+    { "type": "url", "id": "button_link", "label": "Enlace del botón" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Colores del lado del texto", "default": "vito-verde" },
+    { "type": "range", "id": "height_desktop", "label": "Alto en escritorio", "min": 450, "max": 520, "step": 10, "unit": "px", "default": 480 },
+    { "type": "range", "id": "height_mobile", "label": "Alto en celular", "min": 320, "max": 440, "step": 10, "unit": "px", "default": 420 }
+  ],
+  "presets": [{ "name": "Vito · Banner compacto" }]
+}
+{% endschema %}
