@@ -7,6 +7,8 @@
 {%- liquid
   assign img = section.settings.image
   assign img_mobile = section.settings.image_mobile | default: img
+  assign alt_d = img.alt | default: section.settings.title | escape
+  assign alt_m = img_mobile.alt | default: section.settings.title | escape
 -%}
 <style>
   #vp-bc-{{ section.id }} { position: relative; overflow: hidden; }
@@ -36,7 +38,7 @@
   <div class="vp-bc__inner">
     <div class="vp-bc__media vp-bc__media--mobile">
       {%- if img_mobile != blank -%}
-        {{ img_mobile | image_url: width: 1000 | image_tag: loading: 'eager', fetchpriority: 'high', widths: '400, 600, 800, 1000', sizes: '100vw', alt: img_mobile.alt | default: section.settings.title }}
+        {{ img_mobile | image_url: width: 1000 | image_tag: loading: 'eager', fetchpriority: 'high', widths: '400, 600, 800, 1000', sizes: '100vw', alt: alt_m }}
       {%- else -%}
         {{ 'lifestyle-1' | placeholder_svg_tag: 'placeholder-svg' }}
       {%- endif -%}
@@ -58,7 +60,7 @@
 
     <div class="vp-bc__media vp-bc__media--desktop">
       {%- if img != blank -%}
-        {{ img | image_url: width: 1600 | image_tag: loading: 'eager', widths: '600, 800, 1000, 1200, 1600', sizes: '55vw', alt: img.alt | default: section.settings.title }}
+        {{ img | image_url: width: 1600 | image_tag: loading: 'eager', widths: '600, 800, 1000, 1200, 1600', sizes: '55vw', alt: alt_d }}
       {%- else -%}
         {{ 'lifestyle-1' | placeholder_svg_tag: 'placeholder-svg' }}
       {%- endif -%}
