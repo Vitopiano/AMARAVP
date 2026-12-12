@@ -417,9 +417,27 @@
         "b4"
       ],
       "settings": {}
+    },
+    "vito_feria_banner": {
+      "type": "vito-feria-banner",
+      "settings": {
+        "show_banner": true,
+        "end_date": "2026-12-20",
+        "image_alt": "",
+        "crop": "center",
+        "eyebrow": "STAND 161 · 16 AL 20 DE DICIEMBRE",
+        "heading": "Vito llega a Eva <em>con algo nuevo.</em>",
+        "show_button": false,
+        "button_label": "Ver las novedades",
+        "button_link": "shopify://collections/novedades",
+        "bg_color": "#0C4433",
+        "text_color": "#FCF9F5",
+        "overlay_opacity": 35
+      }
     }
   },
   "order": [
+    "vito_feria_banner",
     "vito_hero",
     "vito_banner_compacto",
     "vito_categorias",
