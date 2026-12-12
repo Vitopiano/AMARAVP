@@ -195,6 +195,20 @@ a.skip-to-content-link:focus-visible {
   color: var(--vp-crema) !important;
 }
 
+/* "Ver todos los productos" de las grillas del home: vinotinto relleno.
+   Hover → se invierte: fondo transparente, texto y borde vinotinto */
+.collection__view-all .button {
+  background-color: var(--vp-burdeos) !important;
+  border: 1px solid var(--vp-burdeos) !important;
+  color: var(--vp-crema) !important;
+}
+
+.collection__view-all .button:hover {
+  background-color: transparent !important;
+  border-color: var(--vp-burdeos) !important;
+  color: var(--vp-burdeos) !important;
+}
+
 /* ============================================
    HIPERVÍNCULOS — naranja (terracota) en contextos de contenido
 ============================================ */
