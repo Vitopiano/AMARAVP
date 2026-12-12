@@ -196,7 +196,7 @@ a.skip-to-content-link:focus-visible {
 }
 
 /* "Ver todos los productos" de las grillas del home: vinotinto relleno.
-   Hover → se invierte: fondo transparente, texto y borde vinotinto */
+   Hover → fondo naranja (terracota), texto crema */
 .collection__view-all .button {
   background-color: var(--vp-burdeos) !important;
   border: 1px solid var(--vp-burdeos) !important;
@@ -204,9 +204,9 @@ a.skip-to-content-link:focus-visible {
 }
 
 .collection__view-all .button:hover {
-  background-color: transparent !important;
-  border-color: var(--vp-burdeos) !important;
-  color: var(--vp-burdeos) !important;
+  background-color: var(--vp-terracota) !important;
+  border-color: var(--vp-terracota) !important;
+  color: var(--vp-crema) !important;
 }
 
 /* ============================================
