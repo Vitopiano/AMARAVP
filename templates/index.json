@@ -417,9 +417,8 @@
         "b4"
       ],
       "settings": {
-        "bg_color": "#0C4433",
-        "text_color": "#FCF9F6",
-        "icon_color": "#FCF9F6"
+        "use_scheme": true,
+        "color_scheme": "vito-verde-atelier"
       }
     },
     "vito_feria_banner": {

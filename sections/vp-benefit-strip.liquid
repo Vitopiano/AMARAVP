@@ -3,13 +3,22 @@
   Vito Piano — Franja de beneficios (iconos de línea, 4 columnas).
   Cada columna es un bloque editable: icono, título, texto y enlace opcional.
 {%- endcomment -%}
+{%- liquid
+  assign vp_ben_scheme = section.settings.use_scheme
+  assign vp_ben_text = section.settings.text_color
+  assign vp_ben_icon = section.settings.icon_color
+  if vp_ben_scheme
+    assign vp_ben_text = 'rgb(var(--color-foreground))'
+    assign vp_ben_icon = 'rgb(var(--color-foreground))'
+  endif
+-%}
 <style>
-  #vp-benefits-{{ section.id }} { {% if section.settings.bg_color != blank %}background: {{ section.settings.bg_color }}; {% endif %}color: {{ section.settings.text_color }}; padding: {{ section.settings.padding_top }}px 0 {{ section.settings.padding_bottom }}px; border-top: 1px solid rgba(12,68,51,0.10); }
+  #vp-benefits-{{ section.id }} { {% if vp_ben_scheme %}background: rgb(var(--color-background)); {% elsif section.settings.bg_color != blank %}background: {{ section.settings.bg_color }}; {% endif %}color: {{ vp_ben_text }}; padding: {{ section.settings.padding_top }}px 0 {{ section.settings.padding_bottom }}px; {% unless vp_ben_scheme %}border-top: 1px solid rgba(12,68,51,0.10); {% endunless %}}
   #vp-benefits-{{ section.id }} .vp-ben__grid { list-style: none; margin: 0 auto; padding: 0 2rem; max-width: 120rem; display: grid; grid-template-columns: repeat(2, 1fr); gap: 3.2rem 1.6rem; }
   #vp-benefits-{{ section.id }} .vp-ben__item { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 0.9rem; }
-  #vp-benefits-{{ section.id }} .vp-ben__icon { width: 3.6rem; height: 3.6rem; stroke: {{ section.settings.icon_color }}; fill: none; stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
-  #vp-benefits-{{ section.id }} .vp-ben__title { margin: 0.4rem 0 0; font-family: 'Chivo Mono', 'Courier New', monospace; font-size: 1.15rem; letter-spacing: 0.14em; text-transform: uppercase; color: {{ section.settings.text_color }}; }
-  #vp-benefits-{{ section.id }} .vp-ben__text { margin: 0; max-width: 26rem; font-size: 1.3rem; line-height: 1.55; color: {{ section.settings.text_color }}; opacity: 0.8; }
+  #vp-benefits-{{ section.id }} .vp-ben__icon { width: 3.6rem; height: 3.6rem; stroke: {{ vp_ben_icon }}; fill: none; stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
+  #vp-benefits-{{ section.id }} .vp-ben__title { margin: 0.4rem 0 0; font-family: 'Chivo Mono', 'Courier New', monospace; font-size: 1.15rem; letter-spacing: 0.14em; text-transform: uppercase; color: {{ vp_ben_text }}; }
+  #vp-benefits-{{ section.id }} .vp-ben__text { margin: 0; max-width: 26rem; font-size: 1.3rem; line-height: 1.55; color: {{ vp_ben_text }}; opacity: 0.8; }
   #vp-benefits-{{ section.id }} a.vp-ben__item { text-decoration: none; color: inherit; }
   #vp-benefits-{{ section.id }} a.vp-ben__item:hover .vp-ben__title, #vp-benefits-{{ section.id }} a.vp-ben__item:focus-visible .vp-ben__title { text-decoration: underline; text-underline-offset: 0.4rem; }
   @media screen and (max-width: 989px) {
@@ -40,7 +49,7 @@
   endfor
   assign vp_sorted = vp_keys | split: ',' | sort
 -%}
-<div id="vp-benefits-{{ section.id }}">
+<div id="vp-benefits-{{ section.id }}"{% if vp_ben_scheme %} class="color-{{ section.settings.color_scheme }} gradient"{% endif %}>
   <ul class="vp-ben__grid" role="list">
     {%- for block in section.blocks -%}
       {%- capture vp_ben_inner -%}
@@ -107,6 +116,8 @@
   "class": "section",
   "max_blocks": 6,
   "settings": [
+    { "type": "checkbox", "id": "use_scheme", "label": "Usar un esquema de color del tema", "default": false, "info": "Si está activo, los colores de abajo no se usan." },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Esquema de color", "default": "vito-verde-atelier" },
     { "type": "color", "id": "bg_color", "label": "Color de fondo (vacío = el mismo de la página)" },
     { "type": "color", "id": "text_color", "label": "Color del texto", "default": "#0C4433" },
     { "type": "color", "id": "icon_color", "label": "Color de los iconos", "default": "#0C4433" },
