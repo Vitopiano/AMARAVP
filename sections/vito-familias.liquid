@@ -21,7 +21,10 @@
   #vp-fam-{{ section.id }} .vp-fam__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity 0.25s ease; }
   #vp-fam-{{ section.id }} .vp-fam__info { padding-top: 1.2rem; text-align: center; }
   #vp-fam-{{ section.id }} .vp-fam__name { margin: 0; }
+  #vp-fam-{{ section.id }} .vp-fam__card { position: relative; }
   #vp-fam-{{ section.id }} .vp-fam__name a { color: inherit; text-decoration: none; }
+  /* card__heading (del tema) estira el enlace con un ::after absoluto que tapaba otras secciones y se robaba sus clics */
+  #vp-fam-{{ section.id }} .vp-fam__name a::after { content: none; display: none; }
   #vp-fam-{{ section.id }} .vp-fam__name a:hover { text-decoration: underline; text-underline-offset: 0.3rem; }
   #vp-fam-{{ section.id }} .vp-fam__price { margin: 0.6rem 0 0; font-size: 1.4rem; }
   #vp-fam-{{ section.id }} .vp-fam__swatches { list-style: none; margin: 1.1rem 0 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.8rem; }
