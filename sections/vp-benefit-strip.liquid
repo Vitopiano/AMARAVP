@@ -22,7 +22,7 @@
   #vp-benefits-{{ section.id }} a.vp-ben__item { text-decoration: none; color: inherit; }
   #vp-benefits-{{ section.id }} a.vp-ben__item:hover .vp-ben__title, #vp-benefits-{{ section.id }} a.vp-ben__item:focus-visible .vp-ben__title { text-decoration: underline; text-underline-offset: 0.4rem; }
   @media screen and (max-width: 989px) {
-    #vp-benefits-{{ section.id }} { padding: 40px 0; }
+    #vp-benefits-{{ section.id }} { padding: 40px 0 {{ section.settings.padding_bottom | at_most: 40 }}px; }
     #vp-benefits-{{ section.id }} .vp-ben__grid { padding: 0 20px; gap: 32px 16px; align-items: start; }
     #vp-benefits-{{ section.id }} .vp-ben__grid > li { order: var(--vp-ben-order, 0); }
     #vp-benefits-{{ section.id }} .vp-ben__item { gap: 0; }

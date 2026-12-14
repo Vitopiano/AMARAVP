@@ -418,7 +418,8 @@
       ],
       "settings": {
         "use_scheme": true,
-        "color_scheme": "vito-verde-atelier"
+        "color_scheme": "vito-verde-atelier",
+        "padding_bottom": 0
       }
     },
     "vito_feria_banner": {
