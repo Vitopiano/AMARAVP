@@ -416,7 +416,11 @@
         "b3",
         "b4"
       ],
-      "settings": {}
+      "settings": {
+        "bg_color": "#0C4433",
+        "text_color": "#FCF9F6",
+        "icon_color": "#FCF9F6"
+      }
     },
     "vito_feria_banner": {
       "type": "vito-feria-banner",
@@ -446,11 +450,11 @@
     "vito_categorias",
     "vito_destacados",
     "vito_familias",
-    "1779403844c13cd9c6",
-    "vito_confianza",
     "vito_packs",
     "vito_narrativa_wMdYwP",
     "vito_atelier_iDiNHB",
+    "1779403844c13cd9c6",
+    "vito_confianza",
     "vito_hero_product",
     "featured_collection_yrXLk3",
     "vito_herencia"

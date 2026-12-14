@@ -39,17 +39,16 @@
         },
         "footer-1": {
           "type": "link_column",
-          "disabled": true,
           "settings": {
-            "heading": "Vito Piano",
-            "link_1_text": "El taller",
-            "link_1_url": "shopify://pages/vito-piano-el-sastre",
-            "link_2_text": "Atelier privado",
-            "link_2_url": "https://wa.me/573189151143?text=Hola%2C%20quiero%20agendar%20una%20cita%20en%20el%20Atelier%20privado%20de%20Vito%20Piano",
+            "heading": "Ayuda",
+            "link_1_text": "Envíos",
+            "link_1_url": "/policies/shipping-policy",
+            "link_2_text": "Cambios",
+            "link_2_url": "/policies/refund-policy",
             "link_3_text": "",
             "link_3_url": "",
-            "link_4_text": "Trabaja con nosotros",
-            "link_4_url": "https://vitopiano.com/pages/trabaja-con-nosotros"
+            "link_4_text": "",
+            "link_4_url": ""
           }
         },
         "footer-2": {
@@ -62,8 +61,8 @@
             "link_2_url": "https://wa.me/573189151143",
             "link_3_text": "Instagram",
             "link_3_url": "https://www.instagram.com/vitopiano.co",
-            "link_4_text": "Cambios y envíos",
-            "link_4_url": "/policies/refund-policy"
+            "link_4_text": "",
+            "link_4_url": ""
           }
         }
       },
