@@ -9,6 +9,27 @@
  */
 {
   "sections": {
+    "vito_feria_banner": {
+      "type": "vito-feria-banner",
+      "disabled": true,
+      "settings": {
+        "show_banner": true,
+        "end_date": "2026-12-20",
+        "image": "shopify://shop_images/vito-feria-eva-sastre.jpg",
+        "image_alt": "Ilustración del sastre de Vito Piano sosteniendo un saco verde de media cremallera junto a un perchero con sacos",
+        "crop": "top",
+        "mobile_layout": "stacked",
+        "mobile_focus": "right",
+        "eyebrow": "STAND 161 · PABELLÓN 94 · 16 AL 20 DE DICIEMBRE",
+        "heading": "Vito llega a Feria Eva <em>con algo nuevo.</em>",
+        "show_button": false,
+        "button_label": "Ver las novedades",
+        "button_link": "shopify://collections/novedades",
+        "bg_color": "#fdf9ee",
+        "text_color": "#0c4433",
+        "overlay_opacity": 0
+      }
+    },
     "vito_hero": {
       "type": "vito-hero",
       "disabled": true,
@@ -25,241 +46,6 @@
         "image_label_big": "COCORA",
         "image_label_caption": "verde · paño italiano",
         "color_scheme": ""
-      }
-    },
-    "vito_hero_product": {
-      "type": "vito-hero-product",
-      "blocks": {
-        "attr_1": {
-          "type": "attribute",
-          "settings": {
-            "label": "Material",
-            "value": "Dril"
-          }
-        },
-        "attr_2": {
-          "type": "attribute",
-          "settings": {
-            "label": "Cuello",
-            "value": "Pana"
-          }
-        },
-        "attr_3": {
-          "type": "attribute",
-          "settings": {
-            "label": "Colores",
-            "value": "Azul y café"
-          }
-        }
-      },
-      "block_order": [
-        "attr_1",
-        "attr_2",
-        "attr_3"
-      ],
-      "settings": {
-        "label": "_La chaqueta de la temporada",
-        "title": "Chaqueta Vivaldi",
-        "aforismo": "",
-        "description": "Dril de algodón, cuello en pana y forro en contraste. Hecha a mano en Colombia, en azul y café.",
-        "cta_text": "Ver la Vivaldi",
-        "cta_link": "shopify://collections/familia-vivaldi",
-        "image": "shopify://shop_images/Vivaldi_autunno_frente_5c43f077-6f32-4b11-977c-f100797c6d16.png",
-        "image_label": "Chaqueta Vivaldi azul",
-        "color_scheme": ""
-      },
-      "disabled": true
-    },
-    "featured_collection_yrXLk3": {
-      "type": "featured-collection",
-      "name": "t:sections.featured-collection.presets.name",
-      "settings": {
-        "title": "",
-        "heading_size": "h1",
-        "description": "",
-        "show_description": false,
-        "description_style": "body",
-        "collection": "hombre-chaquetas",
-        "products_to_show": 22,
-        "columns_desktop": 4,
-        "full_width": false,
-        "show_view_all": true,
-        "view_all_style": "outline",
-        "enable_desktop_slider": false,
-        "color_scheme": "",
-        "image_ratio": "portrait",
-        "image_shape": "default",
-        "show_secondary_image": true,
-        "show_vendor": false,
-        "show_rating": false,
-        "quick_add": "none",
-        "columns_mobile": "2",
-        "swipe_on_mobile": false,
-        "padding_top": 36,
-        "padding_bottom": 0
-      },
-      "disabled": true
-    },
-    "vito_packs": {
-      "type": "vito-packs",
-      "settings": {
-        "collection": "packs",
-        "eyebrow": "_PACKS",
-        "heading": "<p>Básicos para tener <em>en varios colores</em>.</p>",
-        "description": "Elige el color y la talla de cada prenda.",
-        "cta_text": "Armar mi pack",
-        "color_scheme": "vito-crema"
-      }
-    },
-    "1779403844c13cd9c6": {
-      "type": "apps",
-      "blocks": {
-        "judge_me_reviews_featured_carousel_gXfiDM": {
-          "type": "shopify://apps/judge-me-reviews/blocks/featured_carousel/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
-          "settings": {
-            "maxwidth": 1300
-          }
-        }
-      },
-      "block_order": [
-        "judge_me_reviews_featured_carousel_gXfiDM"
-      ],
-      "settings": {
-        "include_margins": true
-      }
-    },
-    "vito_narrativa_wMdYwP": {
-      "type": "vito-narrativa",
-      "name": "Vito · Narrativa",
-      "settings": {
-        "eyebrow": "— La herencia de dos mundos —",
-        "heading": "Tejer lo mejor de dos mundos.",
-        "paragraph_1": "En el corazón de Vito Piano late la historia de un sastre, forjado en la precisión y elegancia italiana, que encontró su verdadera alma en la vibrante esencia de Colombia.",
-        "paragraph_2": "Mis manos, expertas en el arte de la confección, se entrelazaron con la autenticidad y la riqueza de esta tierra, donde cada paisaje, el ritmo del mar y hasta la brisa de las palmas inspira un corte, una puntada, un diseño.",
-        "paragraph_3": "Vito Piano es la unión perfecta de dos mundos, una conversación constante entre la sofisticación europea y la pasión colombiana.",
-        "paragraph_4": "Cada pieza es un legado consciente, cuidadosamente confeccionado para acompañarte en tu propio viaje, reflejando un estilo que es tan auténtico como atemporal.",
-        "read_more_text": "Leer más",
-        "link_text": "Conocer el taller",
-        "link_url": "shopify://pages/vito-piano-el-sastre",
-        "color_scheme": "vito-vinotinto"
-      }
-    },
-    "vito_herencia": {
-      "type": "vito-herencia",
-      "blocks": {
-        "pilar_1": {
-          "type": "pilar",
-          "settings": {
-            "number": "01",
-            "text": "Paños italianos seleccionados a mano"
-          }
-        },
-        "pilar_2": {
-          "type": "pilar",
-          "settings": {
-            "number": "02",
-            "text": "Confección artesanal en Bogotá"
-          }
-        },
-        "pilar_3": {
-          "type": "pilar",
-          "settings": {
-            "number": "03",
-            "text": "Diseño atemporal, no de temporada"
-          }
-        },
-        "pilar_4": {
-          "type": "pilar",
-          "settings": {
-            "number": "04",
-            "text": "Garantía artesanal de por vida"
-          }
-        }
-      },
-      "block_order": [
-        "pilar_1",
-        "pilar_2",
-        "pilar_3",
-        "pilar_4"
-      ],
-      "disabled": true,
-      "settings": {
-        "heading": "<p>Italia <em>y</em> Bogotá.<br>Una sola <em>chaqueta</em>.</p>",
-        "body_1": "Trabajamos con paños seleccionados en Italia, los traemos a nuestro taller en Bogotá, y los convertimos en piezas atemporales con técnicas de sastrería heredadas.",
-        "body_2": "No producimos por temporada. Producimos por intención. Cada Vito Piano es resultado de decenas de decisiones invisibles que solo notarás con el tiempo.",
-        "image_label": "[ Ilustración línea azul cielo de palmas + máquina de coser ]",
-        "color_scheme": ""
-      }
-    },
-    "vito_atelier_iDiNHB": {
-      "type": "vito-atelier",
-      "blocks": {
-        "feature_jW9CKU": {
-          "type": "feature",
-          "settings": {
-            "icon": "✂",
-            "title": "Cita privada",
-            "text": "60 minutos solo para ti, en la bodega de Vito."
-          }
-        },
-        "feature_gmaG9f": {
-          "type": "feature",
-          "settings": {
-            "icon": "✦",
-            "title": "Selección curada",
-            "text": "Preparamos prendas según tu talla y tu estilo antes de tu llegada."
-          }
-        },
-        "feature_wTYHat": {
-          "type": "feature",
-          "settings": {
-            "icon": "☕",
-            "title": "Café espresso",
-            "text": "Acompañamos cada cita con un ritual italiano de hospitalidad."
-          }
-        }
-      },
-      "block_order": [
-        "feature_jW9CKU",
-        "feature_gmaG9f",
-        "feature_wTYHat"
-      ],
-      "name": "Vito · Atelier",
-      "settings": {
-        "eyebrow": "_EXPERIENCIA PRIVADA",
-        "heading": "<p>El Atelier <em>te espera</em>.</p>",
-        "description": "Una hora contigo en nuestro taller. Espresso italiano, prendas pre-seleccionadas según tu estilo, conversación sin afán. La forma más íntima de conocer Vito Piano.",
-        "cta_text": "Agendar tu cita",
-        "cta_link": "https://calendar.app.google/TMAwjeG2Y3cTY3WJA",
-        "color_scheme": "background-2"
-      }
-    },
-    "vito_destacados": {
-      "type": "featured-collection",
-      "settings": {
-        "title": "Destacados",
-        "heading_size": "h1",
-        "description": "",
-        "show_description": false,
-        "description_style": "body",
-        "collection": "home-destacados",
-        "products_to_show": 8,
-        "columns_desktop": 4,
-        "full_width": false,
-        "show_view_all": false,
-        "view_all_style": "outline",
-        "enable_desktop_slider": false,
-        "color_scheme": "",
-        "image_ratio": "portrait",
-        "image_shape": "default",
-        "show_secondary_image": true,
-        "show_vendor": false,
-        "show_rating": false,
-        "quick_add": "none",
-        "columns_mobile": "2",
-        "swipe_on_mobile": false,
-        "padding_top": 36,
-        "padding_bottom": 0
       }
     },
     "vito_banner_compacto": {
@@ -328,31 +114,63 @@
         "padding_bottom": 0
       }
     },
+    "vito_destacados": {
+      "type": "featured-collection",
+      "settings": {
+        "title": "Destacados",
+        "heading_size": "h1",
+        "description": "",
+        "show_description": false,
+        "description_style": "body",
+        "collection": "home-destacados",
+        "products_to_show": 8,
+        "columns_desktop": 4,
+        "full_width": false,
+        "show_view_all": false,
+        "view_all_style": "outline",
+        "enable_desktop_slider": false,
+        "color_scheme": "",
+        "image_ratio": "portrait",
+        "image_shape": "default",
+        "show_secondary_image": true,
+        "show_vendor": false,
+        "show_rating": false,
+        "quick_add": "none",
+        "columns_mobile": "2",
+        "swipe_on_mobile": false,
+        "padding_top": 36,
+        "padding_bottom": 0
+      }
+    },
     "vito_familias": {
       "type": "vito-familias",
       "blocks": {
         "fam_1": {
           "type": "familia",
           "settings": {
-            "collection": "familia-vivaldi"
+            "collection": "familia-vivaldi",
+            "name": ""
           }
         },
         "fam_2": {
           "type": "familia",
           "settings": {
-            "collection": "familia-cocora"
+            "collection": "familia-cocora",
+            "name": ""
           }
         },
         "fam_3": {
           "type": "familia",
           "settings": {
-            "collection": "familia-choconta"
+            "collection": "familia-choconta",
+            "name": ""
           }
         },
         "fam_4": {
           "type": "familia",
           "settings": {
-            "collection": "familia-usaquen"
+            "collection": "familia-usaquen",
+            "name": ""
           }
         }
       },
@@ -374,6 +192,93 @@
         "padding_bottom": 40
       }
     },
+    "vito_packs": {
+      "type": "vito-packs",
+      "settings": {
+        "collection": "packs",
+        "eyebrow": "_PACKS",
+        "heading": "<p>Básicos para tener <em>en varios colores</em>.</p>",
+        "description": "Elige el color y la talla de cada prenda.",
+        "cta_text": "Armar mi pack",
+        "color_scheme": "vito-crema"
+      }
+    },
+    "vito_narrativa_wMdYwP": {
+      "type": "vito-narrativa",
+      "name": "Vito · Narrativa",
+      "settings": {
+        "eyebrow": "— La herencia de dos mundos —",
+        "heading": "Tejer lo mejor de dos mundos.",
+        "paragraph_1": "En el corazón de Vito Piano late la historia de un sastre, forjado en la precisión y elegancia italiana, que encontró su verdadera alma en la vibrante esencia de Colombia.",
+        "paragraph_2": "Mis manos, expertas en el arte de la confección, se entrelazaron con la autenticidad y la riqueza de esta tierra, donde cada paisaje, el ritmo del mar y hasta la brisa de las palmas inspira un corte, una puntada, un diseño.",
+        "paragraph_3": "Vito Piano es la unión perfecta de dos mundos, una conversación constante entre la sofisticación europea y la pasión colombiana.",
+        "paragraph_4": "Cada pieza es un legado consciente, cuidadosamente confeccionado para acompañarte en tu propio viaje, reflejando un estilo que es tan auténtico como atemporal.",
+        "read_more_text": "Leer más",
+        "link_text": "Conocer el taller",
+        "link_url": "shopify://pages/vito-piano-el-sastre",
+        "color_scheme": "vito-vinotinto"
+      }
+    },
+    "vito_atelier_iDiNHB": {
+      "type": "vito-atelier",
+      "blocks": {
+        "feature_jW9CKU": {
+          "type": "feature",
+          "settings": {
+            "icon": "✂",
+            "title": "Cita privada",
+            "text": "60 minutos solo para ti, en la bodega de Vito."
+          }
+        },
+        "feature_gmaG9f": {
+          "type": "feature",
+          "settings": {
+            "icon": "✦",
+            "title": "Selección curada",
+            "text": "Preparamos prendas según tu talla y tu estilo antes de tu llegada."
+          }
+        },
+        "feature_wTYHat": {
+          "type": "feature",
+          "settings": {
+            "icon": "☕",
+            "title": "Café espresso",
+            "text": "Acompañamos cada cita con un ritual italiano de hospitalidad."
+          }
+        }
+      },
+      "block_order": [
+        "feature_jW9CKU",
+        "feature_gmaG9f",
+        "feature_wTYHat"
+      ],
+      "name": "Vito · Atelier",
+      "settings": {
+        "eyebrow": "_EXPERIENCIA PRIVADA",
+        "heading": "<p>El Atelier <em>te espera</em>.</p>",
+        "description": "Una hora contigo en nuestro taller. Espresso italiano, prendas pre-seleccionadas según tu estilo, conversación sin afán. La forma más íntima de conocer Vito Piano.",
+        "cta_text": "Agendar tu cita",
+        "cta_link": "https://calendar.app.google/TMAwjeG2Y3cTY3WJA",
+        "color_scheme": "background-2"
+      }
+    },
+    "1779403844c13cd9c6": {
+      "type": "apps",
+      "blocks": {
+        "judge_me_reviews_featured_carousel_gXfiDM": {
+          "type": "shopify://apps/judge-me-reviews/blocks/featured_carousel/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+          "settings": {
+            "maxwidth": 1300
+          }
+        }
+      },
+      "block_order": [
+        "judge_me_reviews_featured_carousel_gXfiDM"
+      ],
+      "settings": {
+        "include_margins": true
+      }
+    },
     "vito_confianza": {
       "type": "vp-benefit-strip",
       "blocks": {
@@ -382,7 +287,8 @@
           "settings": {
             "icon": "hand",
             "title": "Hecho a mano",
-            "text": "En Colombia, con sensibilidad italiana."
+            "text": "En Colombia, con sensibilidad italiana.",
+            "link": ""
           }
         },
         "b2": {
@@ -390,7 +296,8 @@
           "settings": {
             "icon": "truck",
             "title": "Envíos",
-            "text": "Bogotá en 2 a 3 días hábiles, o el mismo día si pagas antes de las 12 pm. Resto del país en 3 a 5 días. Gratis desde $600.000."
+            "text": "Bogotá en 2 a 3 días hábiles, o el mismo día si pagas antes de las 12 pm. Resto del país en 3 a 5 días. Gratis desde $600.000.",
+            "link": ""
           }
         },
         "b3": {
@@ -398,7 +305,8 @@
           "settings": {
             "icon": "return",
             "title": "Cambios",
-            "text": "30 días para cambiar talla o color. El envío de la devolución va por nuestra cuenta."
+            "text": "30 días para cambiar talla o color. El envío de la devolución va por nuestra cuenta.",
+            "link": ""
           }
         },
         "b4": {
@@ -406,7 +314,8 @@
           "settings": {
             "icon": "card",
             "title": "Pago seguro",
-            "text": "Paga con Bold o en cuotas con Addi."
+            "text": "Paga con Bold o en cuotas con Addi.",
+            "link": ""
           }
         }
       },
@@ -419,27 +328,131 @@
       "settings": {
         "use_scheme": true,
         "color_scheme": "vito-verde-atelier",
+        "bg_color": "",
+        "text_color": "#0c4433",
+        "icon_color": "#0c4433",
+        "padding_top": 48,
         "padding_bottom": 0
       }
     },
-    "vito_feria_banner": {
-      "type": "vito-feria-banner",
+    "vito_hero_product": {
+      "type": "vito-hero-product",
+      "blocks": {
+        "attr_1": {
+          "type": "attribute",
+          "settings": {
+            "label": "Material",
+            "value": "Dril"
+          }
+        },
+        "attr_2": {
+          "type": "attribute",
+          "settings": {
+            "label": "Cuello",
+            "value": "Pana"
+          }
+        },
+        "attr_3": {
+          "type": "attribute",
+          "settings": {
+            "label": "Colores",
+            "value": "Azul y café"
+          }
+        }
+      },
+      "block_order": [
+        "attr_1",
+        "attr_2",
+        "attr_3"
+      ],
+      "disabled": true,
       "settings": {
-        "show_banner": true,
-        "end_date": "2026-12-20",
-        "image_alt": "Ilustración del sastre de Vito Piano sosteniendo un saco verde de media cremallera junto a un perchero con sacos",
-        "crop": "top",
-        "eyebrow": "STAND 161 · PABELLÓN 94 · 16 AL 20 DE DICIEMBRE",
-        "heading": "Vito llega a Feria Eva <em>con algo nuevo.</em>",
-        "show_button": false,
-        "button_label": "Ver las novedades",
-        "button_link": "shopify://collections/novedades",
-        "bg_color": "#FDF9EE",
-        "text_color": "#0C4433",
-        "overlay_opacity": 0,
-        "image": "shopify://shop_images/vito-feria-eva-sastre.jpg",
-        "mobile_layout": "stacked",
-        "mobile_focus": "right"
+        "label": "_La chaqueta de la temporada",
+        "title": "Chaqueta Vivaldi",
+        "aforismo": "",
+        "description": "Dril de algodón, cuello en pana y forro en contraste. Hecha a mano en Colombia, en azul y café.",
+        "cta_text": "Ver la Vivaldi",
+        "cta_link": "shopify://collections/familia-vivaldi",
+        "image": "shopify://shop_images/Vivaldi_autunno_frente_5c43f077-6f32-4b11-977c-f100797c6d16.png",
+        "image_label": "Chaqueta Vivaldi azul",
+        "color_scheme": ""
+      }
+    },
+    "featured_collection_yrXLk3": {
+      "type": "featured-collection",
+      "disabled": true,
+      "name": "t:sections.featured-collection.presets.name",
+      "settings": {
+        "title": "",
+        "heading_size": "h1",
+        "description": "",
+        "show_description": false,
+        "description_style": "body",
+        "collection": "hombre-chaquetas",
+        "products_to_show": 22,
+        "columns_desktop": 4,
+        "full_width": false,
+        "show_view_all": true,
+        "view_all_style": "outline",
+        "enable_desktop_slider": false,
+        "color_scheme": "",
+        "image_ratio": "portrait",
+        "image_shape": "default",
+        "show_secondary_image": true,
+        "show_vendor": false,
+        "show_rating": false,
+        "quick_add": "none",
+        "columns_mobile": "2",
+        "swipe_on_mobile": false,
+        "padding_top": 36,
+        "padding_bottom": 0
+      }
+    },
+    "vito_herencia": {
+      "type": "vito-herencia",
+      "blocks": {
+        "pilar_1": {
+          "type": "pilar",
+          "settings": {
+            "number": "01",
+            "text": "Paños italianos seleccionados a mano"
+          }
+        },
+        "pilar_2": {
+          "type": "pilar",
+          "settings": {
+            "number": "02",
+            "text": "Confección artesanal en Bogotá"
+          }
+        },
+        "pilar_3": {
+          "type": "pilar",
+          "settings": {
+            "number": "03",
+            "text": "Diseño atemporal, no de temporada"
+          }
+        },
+        "pilar_4": {
+          "type": "pilar",
+          "settings": {
+            "number": "04",
+            "text": "Garantía artesanal de por vida"
+          }
+        }
+      },
+      "block_order": [
+        "pilar_1",
+        "pilar_2",
+        "pilar_3",
+        "pilar_4"
+      ],
+      "disabled": true,
+      "settings": {
+        "heading": "<p>Italia <em>y</em> Bogotá.<br>Una sola <em>chaqueta</em>.</p>",
+        "body_1": "Trabajamos con paños seleccionados en Italia, los traemos a nuestro taller en Bogotá, y los convertimos en piezas atemporales con técnicas de sastrería heredadas.",
+        "body_2": "No producimos por temporada. Producimos por intención. Cada Vito Piano es resultado de decenas de decisiones invisibles que solo notarás con el tiempo.",
+        "image_label": "[ Ilustración línea azul cielo de palmas + máquina de coser ]",
+        "color_scheme": ""
       }
     }
   },
